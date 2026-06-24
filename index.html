@@ -1,23 +1,15 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🜁 Códice Secreto - Liliana ❤️‍🔥 Kenny</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANANYA YUGALADVAITA · Liliana ❤️‍🔥 Kenny</title>
     <style>
-        /* ====================================================
-                   FUENTE Y RESET GLOBAL
-                   ==================================================== */
+        /* =================== FUENTE Y RESET =================== */
         @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap');
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin:0; padding:0; box-sizing:border-box; }
         body {
-            font-family: 'Cinzel', 'Segoe UI', serif;
+            font-family: 'Cinzel', serif;
             background: radial-gradient(circle at 50% 0%, #110b1a, #050308);
             min-height: 100vh;
             display: flex;
@@ -25,525 +17,218 @@
             align-items: center;
             padding: 20px;
         }
-
-        /* ====================================================
-                   PORTADA (DISEÑO CON 8 TARJETAS)
-                   ==================================================== */
+        /* =================== PORTADA =================== */
         #portada {
-            width: 100%;
-            max-width: 1200px;
-            transition: all 0.5s ease;
+            width:100%; max-width:1200px; transition: all 0.5s;
         }
-        #portada.hidden {
-            display: none;
-        }
-
+        #portada.hidden { display:none; }
         .grimorio {
-            width: 100%;
-            border: 1px solid #6b4c7a;
-            box-shadow: 0 0 60px rgba(100, 60, 150, 0.2);
-            padding: 40px 30px;
-            border-radius: 30px;
-            background: rgba(10, 5, 18, 0.85);
-            backdrop-filter: blur(3px);
+            border:1px solid #6b4c7a;
+            box-shadow:0 0 60px rgba(100,60,150,0.2);
+            padding:40px 30px; border-radius:30px;
+            background:rgba(10,5,18,0.85); backdrop-filter:blur(3px);
         }
-
         .sello-pareja {
-            text-align: center;
-            margin-bottom: 40px;
-            border-bottom: 1px solid #3d2a47;
-            padding-bottom: 30px;
+            text-align:center; margin-bottom:20px;
+            border-bottom:1px solid #3d2a47; padding-bottom:20px;
         }
-        .sello-pareja .glifo {
-            font-size: 75px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
+        .glifo {
+            font-size:75px; display:flex; justify-content:center; align-items:center;
+            gap:10px; flex-wrap:wrap;
         }
-        .glifo .kenny {
-            color: #7ab8f5;
-            text-shadow: 0 0 20px #7ab8f5;
-        }
-        .glifo .liliana {
-            color: #ff7b9c;
-            text-shadow: 0 0 20px #ff7b9c;
-        }
-        .glifo .union {
-            color: #f5c542;
-            text-shadow: 0 0 30px #f5c542;
-            font-size: 60px;
-        }
-        .glifo .destino {
-            color: #b8860b;
-            font-size: 40px;
-            margin: 0 5px;
-        }
-
+        .glifo .kenny { color:#7ab8f5; text-shadow:0 0 20px #7ab8f5; }
+        .glifo .liliana { color:#ff7b9c; text-shadow:0 0 20px #ff7b9c; }
+        .glifo .union { color:#f5c542; text-shadow:0 0 30px #f5c542; font-size:60px; }
+        .glifo .destino { color:#b8860b; font-size:40px; margin:0 5px; }
         .sello-pareja h1 {
-            font-size: 22px;
-            letter-spacing: 8px;
-            margin-top: 15px;
-            color: #cdb38c;
+            font-size:22px; letter-spacing:8px; margin-top:15px; color:#cdb38c;
+        }
+        .firma-superior {
+            font-size:28px; letter-spacing:10px; color:#f5c542;
+            text-shadow:0 0 30px rgba(245,197,66,0.3); margin-top:10px; font-weight:700;
+        }
+        .firma-superior small {
+            display:block; font-size:16px; letter-spacing:4px; color:#b8860b;
+            margin-top:5px; font-weight:400;
         }
         .sello-pareja p {
-            font-size: 14px;
-            color: #7a6b82;
-            letter-spacing: 3px;
-            margin-top: 8px;
-            font-style: italic;
+            font-size:14px; color:#7a6b82; letter-spacing:3px; margin-top:8px; font-style:italic;
         }
-
-        /* Grid de 8 tarjetas (ahora con cursor pointer) */
+        /* Grid de 8 tarjetas */
         .codex-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 25px;
-            margin-top: 30px;
+            display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr));
+            gap:25px; margin-top:30px;
         }
         .codex-card {
-            background: rgba(30, 20, 40, 0.7);
-            border: 1px solid #3a2a45;
-            padding: 25px 15px;
-            border-radius: 20px;
-            text-align: center;
-            transition: 0.4s ease;
-            cursor: pointer;
-            /* Añadido para el clic */;
+            background:rgba(30,20,40,0.7); border:1px solid #3a2a45;
+            padding:25px 15px; border-radius:20px; text-align:center;
+            transition:0.4s; cursor:pointer;
         }
         .codex-card:hover {
-            border-color: #c9a84c;
-            transform: translateY(-8px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7);
-            background: rgba(50, 35, 65, 0.8);
+            border-color:#c9a84c; transform:translateY(-8px);
+            box-shadow:0 15px 30px rgba(0,0,0,0.7); background:rgba(50,35,65,0.8);
         }
-        .codex-card:active {
-            transform: scale(0.95);
-        }
-
-        .codex-icon {
-            font-size: 55px;
-            display: block;
-            margin-bottom: 12px;
-            line-height: 1.2;
-        }
-        .codex-titulo {
-            font-size: 15px;
-            font-weight: 700;
-            letter-spacing: 3px;
-            color: #e6d3b3;
-            text-transform: uppercase;
-        }
+        .codex-card:active { transform:scale(0.95); }
+        .codex-icon { font-size:55px; display:block; margin-bottom:12px; line-height:1.2; }
+        .codex-titulo { font-size:15px; font-weight:700; letter-spacing:3px; color:#e6d3b3; text-transform:uppercase; }
         .codex-desc {
-            font-size: 11px;
-            color: #8a7b92;
-            margin-top: 8px;
-            font-family: sans-serif;
-            letter-spacing: 1px;
-            border-top: 1px dashed #3a2a45;
-            padding-top: 8px;
+            font-size:11px; color:#8a7b92; margin-top:8px; font-family:sans-serif;
+            letter-spacing:1px; border-top:1px dashed #3a2a45; padding-top:8px;
         }
+        .tema-monada .codex-icon { color:#fae37a; text-shadow:0 0 15px #fae37a; }
+        .tema-sophia .codex-icon { color:#b8a5ff; text-shadow:0 0 15px #b8a5ff; }
+        .tema-ogdoada .codex-icon { color:#6dd5ed; text-shadow:0 0 15px #6dd5ed; }
+        .tema-camara .codex-icon { color:#ff8c8c; text-shadow:0 0 15px #ff8c8c; }
+        .tema-pureza .codex-icon { color:#9bdf8c; text-shadow:0 0 15px #9bdf8c; }
+        .tema-gnosis .codex-icon { color:#b0b0b0; text-shadow:0 0 15px #a0a0a0; }
+        .tema-yaldabaoth .codex-icon { color:#ff6b35; text-shadow:0 0 15px #ff6b35; }
+        .tema-resurreccion .codex-icon { color:#ff4d6d; text-shadow:0 0 15px #ff4d6d; }
 
-        /* Colores temáticos */
-        .tema-monada .codex-icon {
-            color: #fae37a;
-            text-shadow: 0 0 15px #fae37a;
-        }
-        .tema-sophia .codex-icon {
-            color: #b8a5ff;
-            text-shadow: 0 0 15px #b8a5ff;
-        }
-        .tema-ogdoada .codex-icon {
-            color: #6dd5ed;
-            text-shadow: 0 0 15px #6dd5ed;
-        }
-        .tema-camara .codex-icon {
-            color: #ff8c8c;
-            text-shadow: 0 0 15px #ff8c8c;
-        }
-        .tema-pureza .codex-icon {
-            color: #9bdf8c;
-            text-shadow: 0 0 15px #9bdf8c;
-        }
-        .tema-gnosis .codex-icon {
-            color: #b0b0b0;
-            text-shadow: 0 0 15px #a0a0a0;
-        }
-        .tema-yaldabaoth .codex-icon {
-            color: #ff6b35;
-            text-shadow: 0 0 15px #ff6b35;
-        }
-        .tema-resurreccion .codex-icon {
-            color: #ff4d6d;
-            text-shadow: 0 0 15px #ff4d6d;
-        }
-
-        /* Botón de entrada */
-        .btn-entrada {
-            text-align: center;
-            margin-top: 45px;
-        }
+        .btn-entrada { text-align:center; margin-top:45px; }
         .btn-entrada button {
-            background: #b8860b;
-            border: none;
-            padding: 16px 50px;
-            border-radius: 50px;
-            font-family: 'Cinzel', serif;
-            font-size: 20px;
-            font-weight: 700;
-            color: #110b1a;
-            letter-spacing: 6px;
-            cursor: pointer;
-            transition: 0.4s ease;
-            box-shadow: 0 0 30px rgba(184, 134, 11, 0.2);
+            background:#b8860b; border:none; padding:16px 50px; border-radius:50px;
+            font-family:'Cinzel',serif; font-size:20px; font-weight:700; color:#110b1a;
+            letter-spacing:6px; cursor:pointer; transition:0.4s;
+            box-shadow:0 0 30px rgba(184,134,11,0.2);
         }
         .btn-entrada button:hover {
-            background: #f5c542;
-            transform: scale(1.05);
-            box-shadow: 0 0 60px rgba(184, 134, 11, 0.6);
+            background:#f5c542; transform:scale(1.05);
+            box-shadow:0 0 60px rgba(184,134,11,0.6);
         }
         .btn-entrada small {
-            display: block;
-            color: #4a3a52;
-            margin-top: 10px;
-            letter-spacing: 4px;
-            font-size: 12px;
+            display:block; color:#4a3a52; margin-top:10px; letter-spacing:4px; font-size:12px;
         }
-
         .footer-portada {
-            margin-top: 35px;
-            text-align: center;
-            font-size: 13px;
-            color: #4a3a52;
-            letter-spacing: 5px;
-            border-top: 1px solid #2a1a32;
-            padding-top: 25px;
+            margin-top:35px; text-align:center; font-size:16px; color:#b8860b;
+            letter-spacing:4px; border-top:1px solid #2a1a32; padding-top:25px;
         }
-        .footer-portada span {
-            color: #6b4c7a;
+        .footer-portada .devanagari {
+            font-size:22px; letter-spacing:4px; color:#f5c542; font-weight:700;
+        }
+        .footer-portada .firma-espanol {
+            font-size:18px; letter-spacing:6px; color:#f5c542; margin-top:5px;
         }
 
-        /* ====================================================
-                   MODAL (VENTANA DE DESCRIPCIÓN EXTENDIDA)
-                   ==================================================== */
+        /* =================== MODAL =================== */
         .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(5, 3, 8, 0.85);
-            backdrop-filter: blur(8px);
-            justify-content: center;
-            align-items: center;
-            z-index: 999;
-            animation: fadeIn 0.3s ease;
+            display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+            background:rgba(5,3,8,0.85); backdrop-filter:blur(8px);
+            justify-content:center; align-items:center; z-index:999;
+            animation:fadeIn 0.3s ease;
         }
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: scale(0.9);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
+        .modal-overlay.active { display:flex; }
+        @keyframes fadeIn { from{opacity:0; transform:scale(0.9);} to{opacity:1; transform:scale(1);} }
         .modal-contenido {
-            background: rgba(20, 12, 30, 0.95);
-            border: 1px solid #b8860b;
-            box-shadow: 0 0 60px rgba(184, 134, 11, 0.2);
-            border-radius: 30px;
-            padding: 40px 50px;
-            max-width: 550px;
-            width: 90%;
-            position: relative;
-            text-align: center;
-            max-height: 80vh;
-            overflow-y: auto;
+            background:rgba(20,12,30,0.95); border:1px solid #b8860b;
+            box-shadow:0 0 60px rgba(184,134,11,0.2); border-radius:30px;
+            padding:40px 50px; max-width:550px; width:90%; text-align:center;
+            max-height:80vh; overflow-y:auto;
         }
-
-        .modal-contenido .modal-icono {
-            font-size: 80px;
-            display: block;
-            margin-bottom: 10px;
-            line-height: 1;
-        }
+        .modal-contenido .modal-icono { font-size:80px; display:block; margin-bottom:10px; }
         .modal-contenido .modal-titulo {
-            color: #f5c542;
-            font-size: 28px;
-            letter-spacing: 6px;
-            margin-bottom: 20px;
-            border-bottom: 1px solid #3d2a47;
-            padding-bottom: 15px;
+            color:#f5c542; font-size:28px; letter-spacing:6px;
+            margin-bottom:20px; border-bottom:1px solid #3d2a47; padding-bottom:15px;
         }
         .modal-contenido .modal-texto {
-            color: #d4c9b8;
-            font-family: 'Segoe UI', sans-serif;
-            font-size: 16px;
-            line-height: 1.8;
-            letter-spacing: 0.5px;
-            margin-bottom: 25px;
-            text-align: justify;
+            color:#d4c9b8; font-family:'Segoe UI',sans-serif; font-size:16px;
+            line-height:1.8; letter-spacing:0.5px; margin-bottom:25px; text-align:justify;
         }
-        .modal-contenido .modal-texto em {
-            color: #b8860b;
-            font-style: italic;
-        }
-
         .modal-cerrar {
-            background: #4a3a55;
-            border: none;
-            padding: 10px 30px;
-            border-radius: 50px;
-            color: #d4c9b8;
-            font-family: 'Cinzel', serif;
-            font-size: 14px;
-            letter-spacing: 3px;
-            cursor: pointer;
-            transition: 0.3s;
+            background:#4a3a55; border:none; padding:10px 30px; border-radius:50px;
+            color:#d4c9b8; font-family:'Cinzel',serif; font-size:14px; letter-spacing:3px;
+            cursor:pointer; transition:0.3s;
         }
-        .modal-cerrar:hover {
-            background: #6b4c7a;
-            box-shadow: 0 0 20px rgba(107, 76, 122, 0.5);
-        }
+        .modal-cerrar:hover { background:#6b4c7a; box-shadow:0 0 20px rgba(107,76,122,0.5); }
 
-        /* Scroll del modal */
-        .modal-contenido::-webkit-scrollbar {
-            width: 4px;
-        }
-        .modal-contenido::-webkit-scrollbar-track {
-            background: #1a1020;
-        }
-        .modal-contenido::-webkit-scrollbar-thumb {
-            background: #b8860b;
-            border-radius: 10px;
-        }
-
-        /* ====================================================
-                   ESTILOS DEL CÓDICE INTERNO (sin cambios, igual que antes)
-                   ==================================================== */
+        /* =================== CÓDICE INTERNO =================== */
         #contenido-codice {
-            width: 100%;
-            max-width: 1300px;
-            display: none;
+            width:100%; max-width:1300px; display:none;
         }
-        #contenido-codice.visible {
-            display: block;
-        }
-
+        #contenido-codice.visible { display:block; }
         .app {
-            background: rgba(10, 5, 18, 0.85);
-            backdrop-filter: blur(4px);
-            border-radius: 28px;
-            border: 1px solid #6b4c7a;
-            box-shadow: 0 10px 40px rgba(100, 60, 150, 0.3);
-            overflow: hidden;
+            background:rgba(10,5,18,0.85); backdrop-filter:blur(4px);
+            border-radius:28px; border:1px solid #6b4c7a;
+            box-shadow:0 10px 40px rgba(100,60,150,0.3); overflow:hidden;
         }
-
         .toolbar {
-            background: #1e1028;
-            padding: 16px 24px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #3d2a47;
+            background:#1e1028; padding:16px 24px;
+            display:flex; flex-wrap:wrap; gap:12px;
+            justify-content:space-between; align-items:center;
+            border-bottom:1px solid #3d2a47;
         }
         .toolbar .titulo-codice {
-            color: #d4c9b8;
-            font-weight: 700;
-            font-size: 18px;
-            letter-spacing: 3px;
-            text-shadow: 0 0 15px rgba(184, 134, 11, 0.3);
+            color:#d4c9b8; font-weight:700; font-size:18px; letter-spacing:3px;
+            text-shadow:0 0 15px rgba(184,134,11,0.3);
         }
-        .toolbar .titulo-codice .liliana {
-            color: #ff7b9c;
+        .toolbar .titulo-codice .firma {
+            color:#f5c542; font-size:14px; letter-spacing:6px; margin-left:10px;
         }
-        .toolbar .titulo-codice .kenny {
-            color: #7ab8f5;
-        }
-
-        .toolbar .grupo-botones {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
+        .toolbar .grupo-botones { display:flex; gap:10px; flex-wrap:wrap; }
         .toolbar button {
-            background: #b8860b;
-            border: none;
-            padding: 8px 18px;
-            border-radius: 30px;
-            font-weight: bold;
-            color: #110b1a;
-            cursor: pointer;
-            font-family: 'Cinzel', serif;
-            font-size: 13px;
-            transition: 0.3s;
-            letter-spacing: 1px;
+            background:#b8860b; border:none; padding:8px 18px; border-radius:30px;
+            font-weight:bold; color:#110b1a; cursor:pointer; font-family:'Cinzel',serif;
+            font-size:13px; transition:0.3s; letter-spacing:1px;
         }
-        .toolbar button:hover {
-            background: #f5c542;
-            transform: scale(1.02);
-            box-shadow: 0 0 20px rgba(184, 134, 11, 0.5);
-        }
-        .btn-volver {
-            background: #4a3a55 !important;
-            color: #d4c9b8 !important;
-        }
-        .btn-volver:hover {
-            background: #6b4c7a !important;
-            box-shadow: 0 0 20px rgba(107, 76, 122, 0.5) !important;
-        }
+        .toolbar button:hover { background:#f5c542; transform:scale(1.02); box-shadow:0 0 20px rgba(184,134,11,0.5); }
+        .btn-volver { background:#4a3a55 !important; color:#d4c9b8 !important; }
+        .btn-volver:hover { background:#6b4c7a !important; box-shadow:0 0 20px rgba(107,76,122,0.5) !important; }
 
-        .mapa {
-            padding: 25px 20px;
-            max-height: 700px;
-            overflow-y: auto;
-            background: transparent;
-        }
-        .mapa::-webkit-scrollbar {
-            width: 6px;
-        }
-        .mapa::-webkit-scrollbar-track {
-            background: #1a1020;
-            border-radius: 10px;
-        }
-        .mapa::-webkit-scrollbar-thumb {
-            background: #6b4c7a;
-            border-radius: 10px;
-        }
+        .mapa { padding:25px 20px; max-height:700px; overflow-y:auto; background:transparent; }
+        .mapa::-webkit-scrollbar { width:6px; }
+        .mapa::-webkit-scrollbar-track { background:#1a1020; border-radius:10px; }
+        .mapa::-webkit-scrollbar-thumb { background:#6b4c7a; border-radius:10px; }
 
         .card {
-            background: rgba(25, 15, 35, 0.7);
-            border-left: 5px solid;
-            border-radius: 12px;
-            padding: 10px 18px;
-            margin-bottom: 12px;
-            cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-            transition: all 0.3s ease;
-            backdrop-filter: blur(2px);
+            background:rgba(25,15,35,0.7); border-left:5px solid; border-radius:12px;
+            padding:10px 18px; margin-bottom:12px; cursor:pointer;
+            box-shadow:0 2px 8px rgba(0,0,0,0.4); transition:all 0.3s ease;
+            backdrop-filter:blur(2px);
         }
         .card:hover {
-            background: rgba(50, 35, 65, 0.8);
-            transform: translateX(5px);
-            border-left-width: 8px;
+            background:rgba(50,35,65,0.8); transform:translateX(5px); border-left-width:8px;
         }
-
-        .level-0 {
-            border-left-color: #f5c542;
-            background: rgba(40, 30, 15, 0.5);
-        }
-        .level-1 {
-            border-left-color: #b8860b;
-        }
-        .level-2 {
-            border-left-color: #8b5cf6;
-        }
-        .level-3 {
-            border-left-color: #6dd5ed;
-        }
-        .level-4 {
-            border-left-color: #ff7b9c;
-        }
-        .level-5 {
-            border-left-color: #7ab8f5;
-        }
-        .level-6 {
-            border-left-color: #9bdf8c;
-        }
-        .level-7 {
-            border-left-color: #b0b0b0;
-        }
+        .level-0 { border-left-color:#f5c542; background:rgba(40,30,15,0.5); }
+        .level-1 { border-left-color:#b8860b; }
+        .level-2 { border-left-color:#8b5cf6; }
+        .level-3 { border-left-color:#6dd5ed; }
+        .level-4 { border-left-color:#ff7b9c; }
+        .level-5 { border-left-color:#7ab8f5; }
+        .level-6 { border-left-color:#9bdf8c; }
+        .level-7 { border-left-color:#b0b0b0; }
 
         .title {
-            font-weight: 600;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: #e6d3b3;
-            text-shadow: 0 0 10px rgba(184, 134, 11, 0.1);
-            font-size: 15px;
-            letter-spacing: 0.5px;
+            font-weight:600; display:flex; justify-content:space-between;
+            align-items:center; color:#e6d3b3; text-shadow:0 0 10px rgba(184,134,11,0.1);
+            font-size:15px; letter-spacing:0.5px;
         }
-        .title span:first-child {
-            font-weight: 400;
-        }
-        .icon {
-            font-size: 0.9rem;
-            opacity: 0.7;
-            margin-left: 10px;
-            color: #b8860b;
-        }
-
-        .children {
-            margin-left: 20px;
-            padding-left: 15px;
-            border-left: 2px dashed #4a3a55;
-            margin-top: 10px;
-        }
-        .collapsed {
-            display: none;
-        }
+        .title span:first-child { font-weight:400; }
+        .icon { font-size:0.9rem; opacity:0.7; margin-left:10px; color:#b8860b; }
+        .children { margin-left:20px; padding-left:15px; border-left:2px dashed #4a3a55; margin-top:10px; }
+        .collapsed { display:none; }
 
         .footer-codice {
-            background: #1a1020;
-            text-align: center;
-            padding: 14px;
-            font-size: 12px;
-            color: #6b4c7a;
-            border-top: 1px solid #2a1a32;
-            letter-spacing: 3px;
+            background:#1a1020; text-align:center; padding:14px;
+            font-size:12px; color:#6b4c7a; border-top:1px solid #2a1a32;
+            letter-spacing:3px;
         }
-        .footer-codice span {
-            color: #b8860b;
+        .footer-codice .devanagari-footer {
+            font-size:20px; color:#f5c542; letter-spacing:4px; margin-top:5px;
+            text-shadow:0 0 20px rgba(245,197,66,0.2);
         }
-
-        /* Responsive */
-        @media (max-width: 600px) {
-            .grimorio {
-                padding: 20px 15px;
-            }
-            .glifo {
-                font-size: 40px !important;
-            }
-            .glifo .union {
-                font-size: 30px !important;
-            }
-            .sello-pareja h1 {
-                font-size: 16px;
-                letter-spacing: 4px;
-            }
-            .codex-grid {
-                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-                gap: 15px;
-            }
-            .codex-icon {
-                font-size: 40px;
-            }
-            .modal-contenido {
-                padding: 25px;
-            }
-            .modal-contenido .modal-titulo {
-                font-size: 22px;
-            }
+        @media (max-width:600px) {
+            .grimorio { padding:20px 15px; }
+            .glifo { font-size:40px !important; }
+            .glifo .union { font-size:30px !important; }
+            .sello-pareja h1 { font-size:16px; letter-spacing:4px; }
+            .firma-superior { font-size:20px; letter-spacing:5px; }
+            .codex-grid { grid-template-columns:repeat(auto-fit, minmax(140px,1fr)); gap:15px; }
+            .codex-icon { font-size:40px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ============================================================
-    PORTADA CON 8 PILARES
-    ============================================================ -->
+    <!-- ============================================= PORTADA ============================================= -->
     <div id="portada">
         <div class="grimorio">
             <div class="sello-pareja">
@@ -555,8 +240,12 @@
                     <span class="liliana">❤️‍🔥</span>
                 </div>
                 <h1>⚦ SIZIGIA · ALMAS GEMELAS ⚦</h1>
+                <div class="firma-superior">
+                    ANANYA YUGALADVAITA
+                    <small>युगलअद्वैत · युगलाद्वैत</small>
+                </div>
                 <p>Dos caminos, un mismo Pleroma · La distancia es solo ilusión (Maya)</p>
-                <p style="font-size: 13px; color: #b8860b; margin-top: 10px;">
+                <p style="font-size:13px; color:#b8860b; margin-top:10px;">
                     "Donde dos están reunidos en mi nombre, allí estoy yo" · Evangelio de Tomás
                 </p>
             </div>
@@ -565,72 +254,35 @@
                 📜 LOS 8 PILARES DEL CONOCIMIENTO (OGDÓADA)
             </h2>
             <div class="codex-grid" id="gridTarjetas">
-                <!-- 1. Monada -->
-                <div class="codex-card tema-monada" data-index="0">
-                    <span class="codex-icon">◉</span>
-                    <div class="codex-titulo">El Monada</div>
-                    <div class="codex-desc">El Padre Inefable · El destino final de fusión</div>
-                </div>
-                <!-- 2. Sophia -->
-                <div class="codex-card tema-sophia" data-index="1">
-                    <span class="codex-icon">🕊️✨</span>
-                    <div class="codex-titulo">Sophia</div>
-                    <div class="codex-desc">Sabiduría divina · La que guía sus meditaciones</div>
-                </div>
-                <!-- 3. Ogdóada -->
-                <div class="codex-card tema-ogdoada" data-index="2">
-                    <span class="codex-icon">✴</span>
-                    <div class="codex-titulo">Ogdóada</div>
-                    <div class="codex-desc">Los 8 Eones · Los niveles del despertar</div>
-                </div>
-                <!-- 4. Cámara Nupcial -->
-                <div class="codex-card tema-camara" data-index="3">
-                    <span class="codex-icon">🕯️🔯</span>
-                    <div class="codex-titulo">Cámara Nupcial</div>
-                    <div class="codex-desc">El espacio sagrado · Donde se encuentran al meditar</div>
-                </div>
-                <!-- 5. Dieta del Alma -->
-                <div class="codex-card tema-pureza" data-index="4">
-                    <span class="codex-icon">🌱☥</span>
-                    <div class="codex-titulo">Dieta del Alma</div>
-                    <div class="codex-desc">Cuerpo liviano · Ofrenda pura al Creador</div>
-                </div>
-                <!-- 6. La Gnosis -->
-                <div class="codex-card tema-gnosis" data-index="5">
-                    <span class="codex-icon">🌙</span>
-                    <div class="codex-titulo">La Gnosis</div>
-                    <div class="codex-desc">Conocimiento íntimo · Más allá de las palabras</div>
-                </div>
-                <!-- 7. Yaldabaoth (NUEVO) -->
-                <div class="codex-card tema-yaldabaoth" data-index="6">
-                    <span class="codex-icon">🐍</span>
-                    <div class="codex-titulo">Yaldabaoth</div>
-                    <div class="codex-desc">El Demiurgo · La ilusión del mundo material</div>
-                </div>
-                <!-- 8. La Resurrección (NUEVO) -->
-                <div class="codex-card tema-resurreccion" data-index="7">
-                    <span class="codex-icon">🔥</span>
-                    <div class="codex-titulo">La Resurrección</div>
-                    <div class="codex-desc">El despertar presente · Vencer a la muerte</div>
-                </div>
+                <div class="codex-card tema-monada" data-index="0"><span class="codex-icon">◉</span><div class="codex-titulo">El Monada</div><div class="codex-desc">El Padre Inefable · El destino final de fusión</div></div>
+                <div class="codex-card tema-sophia" data-index="1"><span class="codex-icon">🕊️✨</span><div class="codex-titulo">Sophia</div><div class="codex-desc">Sabiduría divina · La que guía sus meditaciones</div></div>
+                <div class="codex-card tema-ogdoada" data-index="2"><span class="codex-icon">✴</span><div class="codex-titulo">Ogdóada</div><div class="codex-desc">Los 8 Eones · Los niveles del despertar</div></div>
+                <div class="codex-card tema-camara" data-index="3"><span class="codex-icon">🕯️🔯</span><div class="codex-titulo">Cámara Nupcial</div><div class="codex-desc">El espacio sagrado · Donde se encuentran al meditar</div></div>
+                <div class="codex-card tema-pureza" data-index="4"><span class="codex-icon">🌱☥</span><div class="codex-titulo">Dieta del Alma</div><div class="codex-desc">Cuerpo liviano · Ofrenda pura al Creador</div></div>
+                <div class="codex-card tema-gnosis" data-index="5"><span class="codex-icon">🌙</span><div class="codex-titulo">La Gnosis</div><div class="codex-desc">Conocimiento íntimo · Más allá de las palabras</div></div>
+                <div class="codex-card tema-yaldabaoth" data-index="6"><span class="codex-icon">🐍</span><div class="codex-titulo">Yaldabaoth</div><div class="codex-desc">El Demiurgo · La ilusión del mundo material</div></div>
+                <div class="codex-card tema-resurreccion" data-index="7"><span class="codex-icon">🔥</span><div class="codex-titulo">La Resurrección</div><div class="codex-desc">El despertar presente · Vencer a la muerte</div></div>
             </div>
 
-            <!-- BOTÓN PARA ENTRAR AL CÓDICE -->
             <div class="btn-entrada">
                 <button onclick="mostrarCodex()">🔮 ABRIR EL CÓDICE</button>
                 <small>✦ Haz clic en las tarjetas para revelar su significado oculto ✦</small>
             </div>
 
             <div class="footer-portada">
-                <span>🜁</span> · Códice Secreto de Liliana & Kenny · <span>❤️‍🔥</span><br>
-                <small style="letter-spacing:2px;">"El que tenga oídos para oír, que oiga" · Nag Hammadi</small>
+                <div class="firma-espanol">ANANYA YUGALADVAITA</div>
+                <div class="devanagari">युगलअद्वैत · युगलाद्वैत</div>
+                <span style="font-size:14px; color:#6b4c7a; display:block; margin-top:5px;">
+                    🜁 · Códice Secreto de Liliana & Kenny · ❤️‍🔥
+                </span>
+                <small style="letter-spacing:2px; color:#4a3a52; display:block; margin-top:5px;">
+                    "El que tenga oídos para oír, que oiga" · Nag Hammadi
+                </small>
             </div>
         </div>
     </div>
 
-    <!-- ============================================================
-    MODAL (DESCRIPCIÓN EXTENDIDA)
-    ============================================================ -->
+    <!-- ============================================= MODAL ============================================= -->
     <div class="modal-overlay" id="modalOverlay">
         <div class="modal-contenido">
             <span class="modal-icono" id="modalIcono">◉</span>
@@ -640,14 +292,13 @@
         </div>
     </div>
 
-    <!-- ============================================================
-    CÓDICE INTERNO (MAPAMIENTAL COLAPSABLE)
-    ============================================================ -->
+    <!-- ============================================= CÓDICE INTERNO ============================================= -->
     <div id="contenido-codice">
         <div class="app">
             <div class="toolbar">
                 <div class="titulo-codice">
-                    🜁 <span class="kenny">Kenny</span> ❤️‍🔥 <span class="liliana">Liliana</span> · El Grimorio Interior
+                    🜁 Liliana ❤️‍🔥 Kenny
+                    <span class="firma">· ANANYA YUGALADVAITA</span>
                 </div>
                 <div class="grupo-botones">
                     <button id="expandirTodo">🔽 Expandir todo</button>
@@ -658,1114 +309,986 @@
             <div class="mapa" id="mapa"></div>
             <div class="footer-codice">
                 ✦ Haz clic en las tarjetas para expandir/colapsar ✦ Inicia todo colapsado ✦
-                <br><span>🜁</span> Códices I · II · III (y próximos IV al XII) <span>❤️‍🔥</span>
+                <br><span>🜁</span> Códices I al XIII · Con los 114 dichos completos <span>❤️‍🔥</span>
+                <div class="devanagari-footer">युगलअद्वैत · युगलाद्वैत</div>
             </div>
         </div>
     </div>
 
     <script>
-        // ============================================================
-        // 1. LÓGICA DEL MODAL (DESCRIPCIONES EXTENDIDAS)
-        // ============================================================
-        const descripciones = [{
-            icono: '◉',
-            titulo: 'EL MONADA',
-            texto: 'El Padre Inefable, el Abismo silencioso del que todo emerge. No tiene nombre, ni forma, ni género. Es la pura existencia que trasciende toda comprensión. En la cosmogonía gnóstica, es el origen absoluto, el Pléroma en su estado más puro. El alma, al despertar, reconoce que su destino no es adorar a un dios creador, sino recordar y fusionarse con esta fuente inmanifestada, más allá del tiempo y del espacio. Es el destino final de la Sizigia de Kenny y Liliana.'
-        }, {
-            icono: '🕊️✨',
-            titulo: 'SOPHIA',
-            texto: 'La Sabiduría divina, la última eón del Pléroma. Su deseo de conocer al Padre sin pareja (Sizigia) genera un error cósmico que da origen al mundo material. Sin embargo, su caída es también el inicio de la redención. Ella es la guía que susurra al alma prisionera, recordándole que la verdad no se encuentra en los dogmas externos, sino en la chispa de luz que Yaldabaoth no pudo tocar. Es la intuición que lleva a la Gnosis, la que inspira vuestras meditaciones conjuntas.'
-        }, {
-            icono: '✴',
-            titulo: 'LA OGDÓADA',
-            texto: 'Los Ocho Eones o Cielos superiores que el alma debe atravesar para regresar al Pléroma. Más allá de los siete cielos planetarios de los Arcontes, la Ogdóada representa el reino de la luz pura y la percepción intuitiva. Es el número de la regeneración y el infinito, el número del universo. Alcanzarla significa haber trascendido el tiempo cíclico y el destino impuesto por el sistema, entrando en la octava dimensión del reposo eterno donde el alma se reconoce como inmortal.'
-        }, {
-            icono: '🕯️🔯',
-            titulo: 'LA CÁMARA NUPCIAL',
-            texto: 'El sacramento supremo del Evangelio de Felipe. No es una boda terrenal, sino el estado de unión mística entre el alma y su ángel, su contraparte espiritual (Sizigia). Simboliza la integración de los opuestos (masculino/femenino, humano/divino). Es el espacio sagrado donde dos almas, como Liliana y Kenny, se encuentran más allá de la distancia física, en un solo propósito y una sola respiración ante el Creador. Es el lugar donde la materia se desvanece y solo queda el amor puro.'
-        }, {
-            icono: '🌱☥',
-            titulo: 'LA DIETA DEL ALMA',
-            texto: 'La pureza que trasciende lo físico. El vegetarianismo, en este contexto, no es solo una dieta, sino una ofrenda de no-violencia (Ahimsa) que aligera el cuerpo material para que la chispa divina no se vea enturbiada por la energía de la muerte. Es el Ankh (vida eterna) sostenido por el brote verde, representando la decisión consciente de nutrir el templo del alma con lo vivo y lo puro, en armonía con el cosmos y con la naturaleza divina de vuestra conexión.'
-        }, {
-            icono: '🌙',
-            titulo: 'LA GNOSIS',
-            texto: 'El conocimiento íntimo y salvador que no se aprende en libros, sino que se recuerda en el silencio del corazón. Es la experiencia directa de la verdad, más allá de la fe ciega. Como dice el Evangelio de Tomás: "El Reino está dentro de vosotros". La Gnosis es la luz de la luna que ilumina la oscuridad de la ignorancia, revelando que el error (plánē) es solo la sombra que desaparece cuando el alma se vuelve hacia su fuente. Es el fruto del estudio de los Códices.'
-        }, {
-            icono: '🐍',
-            titulo: 'YALDABAOTH (EL DEMIURGO)',
-            texto: 'El Arquitecto de la Matrix. Nacido del error de Sofía, este dios arrogante e ignorante se proclama único creador, atrapando las chispas divinas en un mundo de materia, leyes rígidas y sufrimiento. Es el "Dios celoso" del Antiguo Testamento visto desde la perspectiva gnóstica del Apócrifo de Juan. Reconocerlo no es odiarlo, sino despertar a la ilusión de su poder, sabiendo que su reino es temporal y que la verdadera luz mora en nuestro interior, inalcanzable para él. Es la "bestia" que hay que trascender.'
-        }, {
-            icono: '🔥',
-            titulo: 'LA RESURRECCIÓN (EL DESPERTAR)',
-            texto: 'Como enseña el Tratado sobre la Resurrección a Regino: no es un evento futuro, sino un estado presente de transformación. Es el instante en que el alma, al adquirir Gnosis, deja de temer a la muerte (física y psicológica) y renace en una nueva identidad. Es el fuego que quema las cadenas del pasado. Cada vez que eliges la conciencia sobre el automatismo, estás resucitando aquí y ahora. Es el clímax de vuestro viaje: la fusión del alma con el Creador en vida.'
-        }];
-
-        // Asignar eventos de clic a las tarjetas
-        document.querySelectorAll('.codex-card').forEach(card => {
-            card.addEventListener('click', function(e) {
-                // Evita que el click en el botón de "abrir códice" (si estuviera dentro) afecte, pero aquí no hay problema
-                const index = parseInt(this.dataset.index);
-                if (!isNaN(index) && descripciones[index]) {
-                    abrirModal(index);
-                }
+        // ==================== MODAL ====================
+        const descripciones = [
+            { icono:'◉', titulo:'EL MONADA', texto:'El Padre Inefable...' },
+            { icono:'🕊️✨', titulo:'SOPHIA', texto:'La Sabiduría divina...' },
+            { icono:'✴', titulo:'LA OGDÓADA', texto:'Los Ocho Eones...' },
+            { icono:'🕯️🔯', titulo:'LA CÁMARA NUPCIAL', texto:'El sacramento supremo...' },
+            { icono:'🌱☥', titulo:'LA DIETA DEL ALMA', texto:'La pureza que trasciende...' },
+            { icono:'🌙', titulo:'LA GNOSIS', texto:'El conocimiento íntimo...' },
+            { icono:'🐍', titulo:'YALDABAOTH', texto:'El Arquitecto de la Matrix...' },
+            { icono:'🔥', titulo:'LA RESURRECCIÓN', texto:'Como enseña el Tratado...' }
+        ];
+        document.querySelectorAll('.codex-card').forEach((c,i)=>{
+            c.addEventListener('click',()=>{
+                const d=descripciones[i];
+                document.getElementById('modalIcono').textContent=d.icono;
+                document.getElementById('modalTitulo').textContent=d.titulo;
+                document.getElementById('modalTexto').innerHTML=d.texto;
+                document.getElementById('modalOverlay').classList.add('active');
+                document.body.style.overflow='hidden';
             });
         });
-
-        function abrirModal(index) {
-            const data = descripciones[index];
-            document.getElementById('modalIcono').textContent = data.icono;
-            document.getElementById('modalTitulo').textContent = data.titulo;
-            document.getElementById('modalTexto').innerHTML = data.texto;
-            document.getElementById('modalOverlay').classList.add('active');
-            document.body.style.overflow = 'hidden'; // Evita scroll detrás
-        }
-
-        function cerrarModal() {
+        function cerrarModal(){
             document.getElementById('modalOverlay').classList.remove('active');
-            document.body.style.overflow = 'auto';
+            document.body.style.overflow='auto';
+        }
+        document.getElementById('modalOverlay').addEventListener('click', function(e){ if(e.target===this) cerrarModal(); });
+        document.addEventListener('keydown', function(e){ if(e.key==='Escape') cerrarModal(); });
+
+        // ==================== NAVEGACIÓN ====================
+        function mostrarCodex(){
+            document.getElementById('portada').style.display='none';
+            document.getElementById('contenido-codice').style.display='block';
+        }
+        function mostrarPortada(){
+            document.getElementById('portada').style.display='block';
+            document.getElementById('contenido-codice').style.display='none';
         }
 
-        // Cerrar modal haciendo clic fuera del contenido
-        document.getElementById('modalOverlay').addEventListener('click', function(e) {
-            if (e.target === this) {
-                cerrarModal();
-            }
-        });
-
-        // Cerrar modal con tecla ESC
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                cerrarModal();
-            }
-        });
-
-        // ============================================================
-        // 2. NAVEGACIÓN ENTRE PORTADA Y CÓDICE
-        // ============================================================
-        function mostrarCodex() {
-            document.getElementById('portada').style.display = 'none';
-            document.getElementById('contenido-codice').style.display = 'block';
-            // Re-renderizar el mapa por si acaso (pero ya está renderizado abajo)
-        }
-
-        function mostrarPortada() {
-            document.getElementById('portada').style.display = 'block';
-            document.getElementById('contenido-codice').style.display = 'none';
-        }
-
-        // ============================================================
-        // 3. CONTENIDO DE LOS CÓDICES (I, II, III) - SIN CAMBIOS
-        // ============================================================
-        const textoOriginal = `# EL CÓDICE I DE NAG HAMMADI (CÓDICE JUNG)
-
-## 1. PRESENTACIÓN GENERAL DEL CÓDICE I
-
-### 1.1. Naturaleza y significado del manuscrito
-#### 1.1.1. El Códice I, conocido también como Códice Jung, es mucho más que un simple libro antiguo.
-#### 1.1.2. Es un objeto que respira la tensión de su propia creación y un testimonio fascinante de cómo las ideas más profundas sobre la existencia humana pueden ser transmitidas a través de un objeto físico, con todas sus imperfecciones y misterios.
-#### 1.1.3. Su historia, desde la forma en que fue manufacturado hasta el viaje que emprendió para llegar a nosotros, está llena de anécdotas que nos permiten sentir la humanidad de quienes lo crearon y custodiaron.
-
-
-## 2. LOS TEXTOS DEL CÓDICE I: UN VIAJE INTERIOR EN CINCO ACTOS
-
-### 2.1. Estructura y propósito general
-#### 2.1.1. El Códice I contiene cinco textos, cuidadosamente seleccionados y ordenados para guiar al lector en un viaje espiritual.
-#### 2.1.2. Cada texto aborda una faceta distinta de la búsqueda de la verdad y la comprensión del ser.
-
-### 2.2. Texto 1: La Oración del Apóstol Pablo (NHC I,1)
-#### 2.2.1. Función dentro del códice
-##### 2.2.1.1. Este breve texto funciona como una puerta de entrada.
-##### 2.2.1.2. Es una invocación que prepara el alma del lector.
-##### 2.2.1.3. Anticipa los temas profundos que se explorarán a continuación.
-
-### 2.3. Texto 2: El Apócrifo de Santiago (NHC I,2)
-#### 2.3.1. Naturaleza y formato
-##### 2.3.1.1. Se presenta como una carta secreta de Santiago, el hermano de Jesús, a un destinatario.
-#### 2.3.2. Contenido principal
-##### 2.3.2.1. Relata enseñanzas privadas que el Salvador impartió a Pedro y a Santiago antes de su ascensión.
-##### 2.3.2.2. Crea una atmósfera de revelación íntima y directa.
-
-### 2.4. Texto 3: El Evangelio de la Verdad (NHC I,3)
-#### 2.4.1. Naturaleza y estilo
-##### 2.4.1.1. Es el corazón del códice.
-##### 2.4.1.2. No es un evangelio al uso, sino un tratado de predicación.
-##### 2.4.1.3. Es una meditación poética y profunda sobre la naturaleza de la ignorancia y el conocimiento (gnosis).
-#### 2.4.2. Significado y valor
-##### 2.4.2.1. Su belleza literaria y su mensaje de esperanza lo convierten en la joya de la colección.
-
-### 2.5. Texto 4: El Tratado sobre la Resurrección (NHC I,4)
-#### 2.5.1. También conocido como la Carta a Regino.
-#### 2.5.2. Temática central
-##### 2.5.2.1. Aborda una de las preguntas más angustiosas de la existencia: ¿qué ocurre después de la muerte?
-#### 2.5.3. Perspectiva gnóstica
-##### 2.5.3.1. Interpreta la resurrección no como un evento futuro, sino como una realidad presente que se experimenta a través del conocimiento.
-
-### 2.6. Texto 5: El Tratado Tripartito (NHC I,5)
-#### 2.6.1. Naturaleza y extensión
-##### 2.6.1.1. Es el texto más extenso del códice.
-##### 2.6.1.2. Es un tratado teológico sistemático.
-#### 2.6.2. Contenido principal
-##### 2.6.2.1. Presenta una compleja cosmogonía.
-##### 2.6.2.2. Explica el origen del universo, la creación del ser humano y el papel de Cristo en el plan de salvación.
-
-
-## 3. ANECDOTARIO: LA NOVELA DETRÁS DEL MANUSCRITO
-
-### 3.1. El descubrimiento fortuito (diciembre de 1945)
-#### 3.1.1. Un grupo de campesinos, encabezados por Muhammad Alí al-Samman, buscaban fertilizante cerca de Nag Hammadi.
-#### 3.1.2. Al desenterrar una jarra de cerámica sellada, se toparon con el mayor tesoro arqueológico del siglo XX.
-
-### 3.2. El viaje del Códice
-#### 3.2.1. El primer códice, el mejor conservado de todos, tuvo un periplo singular.
-#### 3.2.2. Llegó a manos de Albert Eid, un anticuario belga.
-#### 3.2.3. Este permitió que los eruditos Jean Doresse y Togo Mina estudiaran su contenido.
-#### 3.2.4. Fue en este estudio donde se identificó el Evangelio de la Verdad.
-
-### 3.3. El Códice Jung (invierno de 1947-1948)
-#### 3.3.1. El códice fue adquirido por el Instituto Jung de Zúrich.
-#### 3.3.2. El famoso psiquiatra Carl Gustav Jung, profundamente interesado en el gnosticismo, dio su nombre al manuscrito.
-#### 3.3.3. Esta conexión añade una capa de misterio, vinculando el conocimiento ancestral con la psicología moderna.
-
-### 3.4. La mano inexperta
-#### 3.4.1. Los análisis modernos revelan que el Códice I es el único \"multi-quire\" (compuesto de múltiples cuadernillos cosidos) de toda la biblioteca.
-#### 3.4.2. La evidencia sugiere que fue una solución improvisada para corregir el trabajo descuidado de un monje copista inexperto.
-#### 3.4.3. Esta imagen de un escriba humano, falible y quizás abrumado por la magnitud de su tarea, nos conecta de una manera visceral con el pasado.
-
-
-## 4. LA TENSIÓN: EL SERMÓN DE UN OBJETO IMPERFECTO
-
-### 4.1. La verdadera fuerza del Códice I
-#### 4.1.1. Reside en la tensión entre su contenido sublime y su forma física, terrenal y defectuosa.
-#### 4.1.2. El manuscrito en sí mismo es un sermón sobre la naturaleza de la realidad.
-
-### 4.2. Lo divino en lo humano
-#### 4.2.1. Los textos hablan de un pléroma (la totalidad divina) y de la chispa divina atrapada en la materia.
-#### 4.2.2. El códice, con su cubierta de cuero, sus páginas de papiro y los errores del copista, es la encarnación de esta misma paradoja: un recipiente imperfecto que contiene la verdad más elevada.
-
-### 4.3. El conocimiento prohibido
-#### 4.3.1. Estos textos representaban un conocimiento considerado herético por la ortodoxia cristiana emergente.
-#### 4.3.2. El hecho de que fueran escondidos en una jarra y que, siglos después, fueran rescatados del olvido, los dota de un aura de secreto y resistencia.
-#### 4.3.3. Son el testimonio de una tradición espiritual que fue silenciada, pero no destruida.
-
-### 4.4. Un viaje personal
-#### 4.4.1. Cada uno de los cinco textos está diseñado para llevar al lector por un camino de autodescubrimiento.
-#### 4.4.2. No son simples doctrinas, sino mapas para la transformación interior.
-#### 4.4.3. La pregunta sobre la resurrección, la naturaleza del error y la búsqueda de la verdad no son temas abstractos; son los mismos dilemas que nos definen como seres humanos conscientes de nuestra propia existencia.
-
-
-## 5. REFLEXIÓN FINAL
-
-### 5.1. El Códice I como experiencia
-#### 5.1.1. El Códice I de Nag Hammadi no es un libro para ser leído, sino una experiencia para ser vivida.
-### 5.2. La historia entrelazada
-#### 5.2.1. Su historia, su factura y su contenido se entrelazan para contarnos una historia que es, al mismo tiempo, antigua y profundamente nuestra: la de la búsqueda incesante de significado en un mundo de apariencias.
-
-**Fin del documento**
-
-# EL CÓDICE I DE NAG HAMMADI: UN VIAJE INTERIOR EN CINCO ACTOS
-
-## INTRODUCCIÓN: LA ESTRUCTURA DEL VIAJE ESPIRITUAL
-### El Códice I como guía de autodescubrimiento
-#### Los cinco textos del códice están diseñados para guiar al lector en un viaje espiritual progresivo.
-#### Cada acto aborda una etapa específica del proceso de transformación interior:
-##### Purificación de la intención (Oración del Apóstol Pablo)
-##### Iniciación y conflicto interno (Apócrifo de Santiago)
-##### Iluminación intuitiva (Evangelio de la Verdad)
-##### Superación del miedo a la muerte (Tratado sobre la Resurrección)
-##### Integración cósmica (Tratado Tripartito)
-
-
-## ACTO I: LA ORACIÓN DEL APÓSTOL PABLO (EL JURAMENTO DEL BUSCADOR)
-
-### Función en el viaje: La purificación de la intención y el salto de fe
-#### Este brevísimo texto no es una enseñanza, sino un preámbulo existencial.
-#### Pablo pide \"misericordia\" y \"liberación del cautiverio\".
-#### Antes de aprender cualquier secreto, el buscador debe reconocer su estado de ignorancia y su deseo genuino de trascender.
-
-### Analogía moderna
-#### Es el momento en que decidimos ir a terapia.
-#### Es cuando, en medio de una crisis, admitimos en voz alta: \"Ya no quiero vivir así\".
-#### Es el acto de humildad que abre la puerta.
-
-### Tensión
-#### La paradoja de pedir ayuda a un Dios que, según el gnosticismo, está más allá de todo nombre.
-#### Es el primer paso: saber que no se sabe.
-
-
-## ACTO II: EL APÓCRIFO DE SANTIAGO (LA INICIACIÓN Y EL DESGARRO)
-
-### Función en el viaje: El conflicto interno y la transmisión secreta
-#### El Salvador se aparece a Pedro y Santiago después de la resurrección.
-#### Les cuenta enseñanzas que no dio a los demás.
-#### El tema central es el sufrimiento como catalizador.
-#### Jesús les dice que solo si \"se llenan de espíritu\" podrán comprender.
-#### El camino está lleno de persecución y angustia.
-
-### Analogía moderna
-#### Es esa etapa de la vida en la que recibimos un consejo profundo de un mentor o un amigo.
-#### Ponerlo en práctica nos duele.
-#### Es el momento de la prueba, donde la teoría choca con la realidad.
-
-### Tensión
-#### Santiago admite que tiene miedo.
-#### Este texto humaniza al discípulo.
-#### El auto-descubrimiento no es placentero; es el momento de \"cargar la cruz\" del propio ego.
-#### Enfrentar las partes oscuras que nos resistimos a ver.
-
-
-## ACTO III: EL EVANGELIO DE LA VERDAD (EL DESPERTAR DEL CORAZÓN)
-
-### Función en el viaje: La iluminación intuitiva y el reencuentro con el origen
-#### Este es el clímax emocional del códice.
-#### No es un tratado seco, sino un poema sinfónico sobre el error (plánē) y el conocimiento (gnosis).
-#### Aquí se revela que el mundo no es el reino del castigo, sino el resultado de un olvido.
-#### El auto-descubrimiento consiste en recordar quiénes somos realmente.
-#### Jesús es el \"Nombre\" que nos trae de vuelta a casa.
-
-### Analogía moderna
-#### Es ese instante de \"epifanía\" en el que, de repente, conectas todos los puntos de tu vida.
-#### Es la revelación de que el miedo no es real, solo una sombra.
-#### Es el momento en que el arte, el amor o la contemplación te hacen sentir parte de algo infinitamente mayor.
-
-### Tensión
-#### La obra maestra de este texto es que la Verdad no se explica, se siente.
-#### Habla de \"temblor\" y \"gozo\".
-#### El lector no debe entenderlo con la mente lógica, sino sentirlo como un latido.
-
-
-## ACTO IV: EL TRATADO SOBRE LA RESURRECCIÓN (LA TRANSFORMACIÓN EN VIVO)
-
-### Función en el viaje: La superación del miedo a la muerte (física y psicológica)
-#### Escrito como una carta a un tal Regino.
-#### Aborda la pregunta más humana: \"¿Qué pasa cuando muero?\".
-#### La respuesta es revolucionaria: la resurrección no es un evento futuro, sino un estado presente.
-#### \"Ya estás resucitado\" si has adquirido gnosis.
-#### La carne y el espíritu son inseparables; solo cambia la percepción.
-
-### Analogía moderna
-#### Es el proceso de dejar morir una identidad antigua.
-#### Cuando dejas un trabajo tóxico, una relación que te apaga, o una creencia limitante, estás \"resucitando\" en el mismo instante.
-#### La muerte del \"viejo yo\" es la resurrección del \"verdadero yo\".
-
-### Tensión
-#### La ansiedad existencial.
-#### Regino probablemente tenía miedo, y el texto le dice: \"Deja de mirar al futuro; el poder transformador está aquí, en cómo vives este segundo\".
-
-
-## ACTO V: EL TRATADO TRIPARTITO (LA INTEGRACIÓN CÓSMICA)
-
-### Función en el viaje: La síntesis total: entender el \"Por qué\" de todo
-#### Este es el texto más largo y complejo, casi una suma teológica.
-#### Explica la estructura del universo: el Padre inefable, el Logos (Cristo) y la creación del mundo material.
-#### Para el buscador, esto significa entender su lugar en el mapa del universo.
-#### Si los textos anteriores eran íntimos y emocionales, este es intelectual y estructural.
-#### El autoconocimiento se completa cuando sabemos que nuestra historia individual es un reflejo de la historia del cosmos.
-
-### Analogía moderna
-#### Es el momento en que, tras resolver tus conflictos internos, empiezas a entender cómo encajas en la familia, en la sociedad y en el flujo de la historia.
-#### Pasas de \"¿quién soy?\" a \"¿por qué existo?\".
-
-### Tensión
-#### La complejidad del texto es voluntaria.
-#### Te obliga a esforzarte, a pensar.
-#### El auto-descubrimiento final no es un suspiro de alivio, sino la responsabilidad de saber que tu alma es una pieza fundamental del engranaje divino.
-
-
-## SÍNTESIS GLOBAL: NUESTRA PROPIA HISTORIA
-
-### El viaje completo de la conciencia
-#### Si miramos los cinco textos como un todo, el Códice I nos cuenta la historia de nuestra propia consciencia:
-
-##### Nacemos sintiendo que estamos atrapados y necesitamos ayuda (Oración).
-
-##### Recibimos verdades que nos incomodan y nos enfrentan a nuestros miedos (Apócrifo de Santiago).
-
-##### Experimentamos un despertar emocional que disuelve nuestras falsas creencias (Evangelio de la Verdad).
-
-##### Vivimos la transformación en el presente, dejando de temer a los cambios radicales (Resurrección).
-
-##### Finalmente, entendemos que nuestra pequeña historia es parte de una historia eterna, y encontramos paz en esa inmensidad (Tratado Tripartito).
-
-### ¿Por qué nos atrapa como historia propia?
-#### Los autores anónimos de estos textos sabían que el ser humano no se salva con dogmas, sino con relatos.
-#### No te dicen \"cree esto\"; te dicen: \"Imagina que estás perdido, que te encuentras a ti mismo, que mueres y renaces, y que al final todo tiene sentido\".
-#### Esa es la misma estructura de nuestras películas, nuestras novelas y nuestras biografías.
-#### Nos atrapa porque, en el fondo, todos estamos en medio de nuestro propio Códice I, tratando de pasar del primer acto al quinto.
-
-
-## REFLEXIÓN FINAL
-
-### La vigencia del viaje espiritual
-#### El Códice I no es un libro para ser leído, sino una experiencia para ser vivida.
-#### Su estructura de cinco actos refleja el viaje universal del ser humano hacia el autoconocimiento y la trascendencia.
-#### Cada texto ofrece una herramienta para una etapa específica del proceso de transformación interior.
-
-### Un mapa para el alma contemporánea
-#### En un mundo de distracciones y apariencias, el Códice I nos recuerda que el camino hacia la verdad comienza con la humildad, atraviesa el conflicto, se ilumina con la intuición, se fortalece en la transformación y encuentra su plenitud en la integración cósmica.
-#### Somos, todos nosotros, buscadores en medio de nuestro propio códice, tratando de pasar del primer acto al quinto.
-
-**Fin del documento**
-
-# EL CÓDICE II DE NAG HAMMADI: UN VIAJE EN SIETE ESTACIONES
-
-## INTRODUCCIÓN: EL VIAJE EN SIETE ESTACIONES
-### Un mapa para el alma prisionera
-#### El Códice II contiene siete textos que no están ordenados al azar.
-#### Forman una espiral descendente hacia el corazón del conflicto humano y un ascenso hacia la liberación.
-
-
-## ESTACIÓN 1: EL APÓCRIFO DE JUAN (NHC II,1) – EL ORIGEN DEL ERROR
-
-### Función en el viaje: Revelar la verdadera naturaleza de la realidad
-#### El texto comienza con Juan, atormentado, encontrándose con Jesús.
-#### Jesús le revela la historia secreta de la creación.
-#### No hubo un solo Dios, sino un Pléroma (la totalidad divina).
-#### De un error en ese Pléroma nace Yaldabaoth, un dios arrogante e ignorante.
-#### Yaldabaoth declara: \"Yo soy un dios celoso, y no hay otro fuera de mí\".
-#### Este ser es el creador del mundo material, una copia defectuosa del reino divino.
-
-### Analogía moderna
-#### Es el momento en que descubres que las reglas con las que creciste no son leyes universales, sino el capricho de un sistema imperfecto.
-#### Es el despertar a la idea de que tu realidad puede ser una construcción, no un hecho.
-
-
-## ESTACIÓN 2: EL EVANGELIO DE TOMÁS (NHC II,2) – LAS PALABRAS DEL GEMELO
-
-### Función en el viaje: Buscar la verdad en el interior, no en los dogmas
-#### Es el texto más célebre del códice.
-#### No es un relato de la vida de Jesús, sino una colección de 114 dichos (logia) atribuidos a él.
-#### El primer dicho lo dice todo: \"Quien encuentre la interpretación de estas palabras no probará la muerte\".
-#### Jesús no es un redentor que muere por los pecados, sino un maestro que ofrece un camino de autoconocimiento.
-
-### Analogía moderna
-#### Es como leer un libro de aforismos que, en lugar de decirte qué pensar, te obliga a preguntarte: \"¿Qué significa esto para mí?\".
-#### No hay una autoridad que interprete; la verdad es un encuentro personal.
-
-
-## ESTACIÓN 3: EL EVANGELIO DE FELIPE (NHC II,3) – EL SACRAMENTO DEL CONOCIMIENTO
-
-### Función en el viaje: Comprender que lo sagrado está en la unión
-#### Este texto es un tratado sobre sacramentos, pero desde una perspectiva mística.
-#### Habla del bautismo, la unción y la eucaristía como ritos que, bien comprendidos, son puentes hacia la unión con lo divino.
-#### Uno de sus pasajes más famosos es: \"La verdad no vino al mundo desnuda, sino que vino en tipos e imágenes\".
-
-### Analogía moderna
-#### Es la idea de que un ritual, una obra de arte o una relación profunda no son fines en sí mismos, sino vehículos para una experiencia transformadora.
-#### Lo importante no es el rito, sino lo que el rito te permite tocar.
-
-
-## ESTACIÓN 4: LA HIPÓSTASIS DE LOS ARCONTES (NHC II,4) – LA REALIDAD DE LOS OPRESORES
-
-### Función en el viaje: Identificar al enemigo: la ignorancia y el poder
-#### Este texto es una relectura del Génesis.
-#### Los \"Arcontes\" son los gobernantes del mundo material, encabezados por Yaldabaoth.
-#### Su objetivo es mantener a la humanidad en la ignorancia.
-#### Cuando crean a Adán, intentan infundirle su propia esencia, pero fallan.
-#### La chispa divina que los humanos llevan dentro es un enigma para ellos.
-
-### Analogía moderna
-#### Es el reconocimiento de que hay fuerzas (sistemas, prejuicios, miedos) que se benefician de tu confusión.
-#### El primer paso para liberarte es ver quién está realmente en el poder.
-
-
-## ESTACIÓN 5: SOBRE EL ORIGEN DEL MUNDO (NHC II,5) – LA COSMOVISIÓN TOTAL
-
-### Función en el viaje: Entender el mapa del cosmos para encontrar tu lugar
-#### Este es un texto casi enciclopédico.
-#### Describe la creación del mundo, la aparición de Eros y Psique, y el destino final de la humanidad.
-#### Es una explicación detallada de cómo el caos y la ignorancia dieron forma a la realidad que conocemos.
-
-### Analogía moderna
-#### Es como leer la historia del universo, pero con una premisa radical: no eres un accidente en un cosmos frío; eres una chispa divina perdida en un mundo hostil.
-#### El conocimiento de tu origen te da el poder para encontrar tu destino.
-
-
-## ESTACIÓN 6: LA EXÉGESIS DEL ALMA (NHC II,6) – LA CAÍDA Y EL REGRESO
-
-### Función en el viaje: Vivir la historia del alma como una historia de amor y pérdida
-#### Este es el texto más desgarradoramente humano del códice.
-#### Narra la historia del alma como la de una mujer.
-#### Virgen y pura en el cielo, cae al mundo material y es violada y prostituida por amantes abusivos, que la dejan vacía y desolada.
-#### Solo cuando, en su sufrimiento, clama a su padre celestial, comienza su redención.
-
-### Analogía moderna
-#### Esta es nuestra historia.
-#### Es la historia de buscar amor en los lugares equivocados, de sentirnos usados y vacíos.
-#### Es el momento en que, tras haberlo intentado todo, alzamos la vista y pedimos ayuda.
-#### Es la narrativa de la adicción, la codependencia y el despertar.
-
-
-## ESTACIÓN 7: EL LIBRO DE TOMÁS EL CONTENDIENTE (NHC II,7) – LA LLAMADA FINAL
-
-### Función en el viaje: La confrontación definitiva: conocerte a ti mismo
-#### El texto es un diálogo entre Jesús y su \"gemelo\", Judas Tomás.
-#### Jesús le dice: \"Examínate a ti mismo, aprende quién eres, de qué manera existes y cómo llegarás a ser\".
-#### La exhortación es clara: el que no se conoce a sí mismo no conoce nada.
-
-### Analogía moderna
-#### Es el momento en que dejas de buscar respuestas en el exterior y te enfrentas a ti mismo en el espejo.
-#### Es el llamado a la acción final: la salvación no es un evento futuro, es la decisión de despertar aquí y ahora.
-
-
-## ANECDOTARIO: EL VIAJE DEL MANUSCRITO PROHIBIDO
-
-### El hallazgo y la pérdida
-#### Descubierto en 1945 junto al resto de la biblioteca de Nag Hammadi.
-#### El Códice II tuvo un destino singular.
-#### Se cree que fue uno de los primeros en ser vendido en el mercado de antigüedades de El Cairo.
-#### Durante años, su paradero fue incierto.
-#### Algunas páginas se extraviaron en el camino.
-
-### El rescate académico
-#### Fue el trabajo de eruditos como Gilles Quispel lo que permitió que el mundo conociera el Evangelio de Tomás.
-#### Quispel, al enterarse de la existencia del texto, viajó a Egipto para asegurarse de que fuera fotografiado y estudiado.
-#### La carrera contra el tiempo para preservar estos frágiles papiros es una novela de suspense en sí misma.
-
-### El lenguaje mezclado
-#### El copto del Códice II no es uniforme.
-#### Los estudiosos han notado que es una mezcla aleatoria de dialectos sahídico y subacmímico.
-#### Esto sugiere que el copista no era un profesional experto, o que estaba trabajando apresuradamente a partir de múltiples fuentes.
-#### El texto, como el alma que describe, es un producto de la mezcla y la imperfección.
-
-
-## SÍNTESIS: NUESTRA PROPIA HISTORIA DE LIBERACIÓN
-
-### El viaje completo de la conciencia
-#### Si leemos el Códice II como una unidad, nos cuenta la historia de nuestra propia liberación:
-
-##### Descubrimos que el mundo en el que vivimos es una construcción defectuosa (Apócrifo de Juan).
-
-##### Buscamos la verdad en las enseñanzas de un maestro que nos habla directamente (Evangelio de Tomás).
-
-##### Participamos en rituales y relaciones que nos conectan con lo sagrado (Evangelio de Felipe).
-
-##### Identificamos a los poderes que nos oprimen y nos mantienen en la ignorancia (Hipóstasis de los Arcontes).
-
-##### Comprendemos el mapa cósmico de nuestro origen y nuestro destino (Sobre el Origen del Mundo).
-
-##### Sentimos el dolor de nuestra propia caída y el anhelo de regresar a casa (Exégesis del Alma).
-
-##### Finalmente, nos enfrentamos a nosotros mismos, asumiendo la responsabilidad de nuestro propio despertar (Libro de Tomás).
-
-### ¿Por qué nos atrapa como historia propia?
-#### El Códice II no te habla de un dios lejano, sino de ti.
-#### Te dice que la sensación de no encajar, de que algo está mal en el mundo, no es una enfermedad, sino un síntoma de que estás despierto.
-#### Te ofrece un lenguaje para nombrar tu extrañeza, tu búsqueda y tu anhelo de un hogar que no recuerdas.
-#### Es, en esencia, la historia de cualquier persona que ha mirado al cielo y se ha preguntado: \"¿Qué hago yo aquí?\".
-
-
-## REFLEXIÓN FINAL
-
-### La vigencia del viaje espiritual
-#### El Códice II nos ofrece un mapa completo para el alma prisionera.
-#### Sus siete textos nos guían desde el descubrimiento de la naturaleza defectuosa del mundo hasta la confrontación final con nosotros mismos.
-
-### Un mapa para el alma contemporánea
-#### En un mundo de sistemas opresivos y distracciones, el Códice II nos recuerda que el camino hacia la liberación comienza con el reconocimiento de que algo está mal, atraviesa la búsqueda interior, identifica a los poderes que nos oprimen, comprende nuestro origen cósmico, siente el dolor de nuestra caída y culmina en la responsabilidad de nuestro propio despertar.
-
-**Fin del documento**
-
-# CÓDICE II DE NAG HAMMADI – LA ANTOLOGÍA DE LA RESISTENCIA
-
-## INTRODUCCIÓN
-### La antología de la resistencia
-#### El Códice II contiene siete textos que narran la caída, la búsqueda y el despertar del alma.
-
-
-## 1. APÓCRIFO DE JUAN – LA COSMOGONÍA DEL ERROR
-
-### La historia secreta que Juan no pudo contar
-
-#### 1.1. El Pléroma y el error de Sofía
-##### El Pléroma (totalidad divina) vive en paz.
-##### Sofía (Sabiduría) concibe un pensamiento sin la autorización del Padre.
-##### Ese \"deseo sin pareja\" genera un aborto cósmico.
-
-#### 1.2. Yaldabaoth, el dios ignorante
-##### De ese error nace Yaldabaoth, un león con rostro de serpiente.
-##### Arrogante, declara: \"Yo soy el único dios, no hay otro fuera de mí\".
-##### Crea el mundo material como una copia defectuosa del reino divino.
-
-#### 1.3. La chispa divina atrapada
-##### Sofía, arrepentida, insufla su propia esencia en la creación de Adán.
-##### El ser humano no es barro, sino una partícula de luz divina inconsciente.
-##### Esa luz está prisionera de su propio cuerpo.
-
-#### 1.4. La revelación como antídoto
-##### Jesús se aparece a Juan para contarle esta historia secreta.
-##### La salvación no es creer en el dios oficial, sino recordar que ese dios es un impostor.
-##### La verdadera salvación consiste en reconocer que tu origen es mucho más alto.
-
-
-## 2. EVANGELIO DE TOMÁS – LAS 114 PALABRAS VIVAS
-
-### El evangelio de las 114 palabras vivas: nada de milagros, solo dichos para despertar al gemelo interior
-
-#### 2.1. 114 dichos sin narrativa
-##### No hay belén, ni cruz, ni resurrección física.
-##### Solo logia (dichos) secretos que Jesús susurró a su \"gemelo\" (Tomás).
-##### Es un manual de instrucciones directo.
-
-#### 2.2. El reino está dentro de ti
-##### Dicho 3: \"El Reino del Padre está extendido sobre la tierra, pero los hombres no lo ven\".
-##### La verdad no está en el cielo, sino en la capacidad de ver lo sagrado en lo cotidiano.
-
-#### 2.3. María Magdalena vs. Pedro
-##### En un dicho polémico, Jesús prefiere a María sobre Pedro.
-##### Pedro es la autoridad rígida; María es la sabiduría intuitiva.
-##### Tensión: la ortodoxia contra la experiencia personal.
-
-#### 2.4. La paradoja del autoconocimiento
-##### Dicho 67: \"Si os traéis el conocimiento a vosotros mismos, lo que tenéis os salvará\".
-##### No hay mediador ni iglesia.
-##### El espejo de tu propia alma es la única puerta.
-
-## INTRODUCCIÓN: EL EVANGELIO DE LAS PALABRAS VIVAS
-### El Evangelio de Tomás (NHC II,2) es el texto más célebre del Códice II de Nag Hammadi.
-#### No es un relato de la vida de Jesús, sino una colección de 114 dichos (logia) atribuidos a él.
-#### El primer dicho establece el tono de todo el evangelio: \"Quien encuentre la interpretación de estas palabras no probará la muerte\".
-#### Jesús no es presentado como un redentor que muere por los pecados, sino como un maestro que ofrece un camino de autoconocimiento.
-
----
-
-
-## 3. EVANGELIO DE FELIPE – LA TEOLOGÍA DE LOS MISTERIOS
-
-### Los sacramentos como puentes hacia la unión celestial
-
-#### 3.1. Sacramentos como vehículos
-##### Bautismo, unción y eucaristía no son ritos vacíos, sino encuentros reales con el ángel.
-##### Son herramientas para forjar la unión entre lo humano y lo divino.
-
-#### 3.2. La Cámara Nupcial: el secreto
-##### El rito supremo es la \"Cámara Nupcial\".
-##### El alma debe unirse a su contraparte espiritual (su ángel).
-##### Esta unión trasciende el sexo físico y apunta a la androginia primordial.
-
-#### 3.3. La verdad se viste de imágenes
-##### Anécdota clave: \"La verdad no vino al mundo desnuda, sino en tipos e imágenes\".
-##### No podemos entender lo divino directamente.
-##### Necesitamos símbolos (como estos mismos textos).
-
-#### 3.4. El amor supera la fe
-##### La fe recibe, la esperanza espera, pero el amor une.
-##### La gnosis no es un dato intelectual.
-##### Es la experiencia íntima de ser amado por lo divino.
-
-
-## 4. HIPÓSTASIS DE LOS ARCONTES – LA ANATOMÍA DE LA OPRESIÓN
-
-### Quiénes son los demonios que gobiernan el mundo
-
-#### 4.1. Los arcontes como demonios
-##### Hijos de Yaldabaoth: Samael, Saklas, Nebruel.
-##### Gobiernan el caos material.
-##### Su objetivo es mantener a la humanidad distraída y esclavizada al miedo y al placer.
-
-#### 4.2. El asalto fallido a Sofía
-##### Intentan violar a Sofía (la Sabiduría), pero ella escapa.
-##### Malinterpretan su huida y crean una imitación burda de ella: la \"mujer\" material.
-##### Esa imitación atrapa al hombre.
-
-#### 4.3. Noé y el arca de la gnosis
-##### Relectura del Génesis: el diluvio es el intento de los arcontes de destruir la chispa divina.
-##### Noé se salva no por un barco de madera.
-##### Se salva porque el conocimiento (la gnosis) le da las instrucciones para huir.
-
-#### 4.4. La impotencia del mal
-##### Tensión final: por más que los arcontes intenten atrapar la luz divina en el ser humano, nunca pueden tocar su esencia.
-##### El espíritu es un extranjero inalcanzable para ellos.
-
-
-## 5. SOBRE EL ORIGEN DEL MUNDO – LA COSMOGONÍA TOTAL
-
-### El mapa detallado del universo material y sus engranajes
-
-#### 5.1. El mundo nace de la sombra
-##### El cosmos no es creación, sino proyección.
-##### Nace de la oscuridad que quedó tras el error de Sofía.
-##### Es una sombra, no una realidad sustancial.
-
-#### 5.2. El nacimiento de Eros y Psique
-##### El Amor (Eros) y el Alma (Psique) surgen como fuerzas primordiales.
-##### Eros es el deseo de unión que mueve al cosmos.
-##### Psique es la chispa que busca regresar a su origen.
-
-#### 5.3. El destino post-mortem
-##### Describe el más allá.
-##### Los ignorantes serán devueltos al caos y disueltos.
-##### Los gnósticos (los que recuerdan) ascenderán por los cielos, burlando a los arcontes guardianes.
-
-#### 5.4. La fecha de caducidad del mundo
-##### El texto insiste: el mundo material es temporal, un paréntesis en la eternidad.
-##### Su fin no es un castigo, sino la disolución de una pesadilla.
-
-
-## 6. EXÉGESIS DEL ALMA – LA TRAGEDIA HUMANA
-
-### La caída del alma contada como la historia de una mujer violada y prostituida
-
-#### 6.1. El alma como mujer caída
-##### El alma, virgen en el cielo, desciende a la materia.
-##### Aquí es seducida y \"prostituida\" por amantes abusivos (placeres y dolores del mundo).
-##### Cada amante la usa y la abandona.
-
-#### 6.2. El vacío existencial
-##### Tras múltiples fracasos, el alma se siente vacía y rota.
-##### No encuentra amor, solo explotación.
-##### La analogía es brutal: es la historia de cualquier persona que ha buscado la felicidad en el lugar equivocado.
-
-#### 6.3. El clamor desde el fondo
-##### Tensión máxima: en su miseria extrema, el alma, sin fuerzas, lanza un gemido al cielo.
-##### Sin rituales, sin intermediarios, solo un grito de dolor.
-##### Ese es el verdadero principio de la salvación.
-
-#### 6.4. La restauración por el amor
-##### El Padre escucha.
-##### Envía al Salvador, que la baña, la purifica y la devuelve a su estado virginal.
-##### La redención no es un juicio.
-##### Es el acto de reconocer que el alma ha vuelto a casa.
-
-
-## 7. LIBRO DE TOMÁS EL CONTENDIENTE – LA LLAMADA FINAL
-
-### El diálogo entre Jesús y su gemelo para la confrontación definitiva
-
-#### 7.1. Jesús y su gemelo ignorado
-##### Judas Tomás es llamado el \"gemelo\" de Jesús.
-##### El texto es una revelación post-resurrección.
-##### Jesús abraza a su doble para contarle los misterios más profundos.
-
-#### 7.2. La ignorancia como llama
-##### Imagen poderosa: los humanos que no se conocen son como \"bestias salvajes\".
-##### Vagabundean ardiendo en su propia confusión y violencia interna.
-
-#### 7.3. El mandato del autoexamen
-##### El corazón teológico: \"Examínate a ti mismo, aprende quién eres, de qué manera existes y cómo llegarás a ser\".
-##### Son preguntas directas que no admiten evasivas.
-
-#### 7.4. La responsabilidad individual
-##### El texto cierra con una tensión irresoluble.
-##### El conocimiento ya está revelado (en este libro).
-##### Si no despiertas, no es culpa del destino ni de los arcontes.
-##### Es tu responsabilidad.
-##### La salvación es una decisión personal y urgente.
-
-
-# ESTRUCTURA DEL CÓDICE II
-## CÓDICE_II_NAG_HAMMADI/
-### 01 APÓCRIFO_DE_JUAN (Error divino, Yaldabaoth y chispa prisionera)
-### 02_EVANGELIO_DE_TOMAS (114 dichos, el reino está dentro)
-### 03_EVANGELIO_DE_FELIPE (Sacramentos unen alma con su ángel)
-### 04_HIPÓSTASIS_DE_LOS_ARCONTES (Arcontes demonios gobiernan, Sofía inalcanzable)
-### 05_SOBRE_EL_ORIGEN_DEL_MUNDO (Cosmos sombra, Eros y Psique emergen)
-### 06_EXÉGESIS_DEL_ALMA (Alma caída prostituida clama y rescatada)
-### 07_LIBRO_DE_TOMAS_EL_CONTENDIENTE (Conócete a ti mismo, despierta ahora)
-
-
-
-## SÍNTESIS Y REFLEXIÓN FINAL
-
-### El viaje completo de la conciencia
-#### Si leemos el Códice II como una unidad, nos cuenta la historia de nuestra propia liberación:
-
-##### Descubrimos que el mundo en el que vivimos es una construcción defectuosa (Apócrifo de Juan).
-
-##### Buscamos la verdad en las enseñanzas de un maestro que nos habla directamente (Evangelio de Tomás).
-
-##### Participamos en rituales y relaciones que nos conectan con lo sagrado (Evangelio de Felipe).
-
-##### Identificamos a los poderes que nos oprimen y nos mantienen en la ignorancia (Hipóstasis de los Arcontes).
-
-##### Comprendemos el mapa cósmico de nuestro origen y nuestro destino (Sobre el Origen del Mundo).
-
-##### Sentimos el dolor de nuestra propia caída y el anhelo de regresar a casa (Exégesis del Alma).
-
-##### Finalmente, nos enfrentamos a nosotros mismos, asumiendo la responsabilidad de nuestro propio despertar (Libro de Tomás).
-
-### ¿Por qué nos atrapa como historia propia?
-#### El Códice II no te habla de un dios lejano, sino de ti.
-#### Te dice que la sensación de no encajar, de que algo está mal en el mundo, no es una enfermedad, sino un síntoma de que estás despierto.
-#### Te ofrece un lenguaje para nombrar tu extrañeza, tu búsqueda y tu anhelo de un hogar que no recuerdas.
-#### Es, en esencia, la historia de cualquier persona que ha mirado al cielo y se ha preguntado: \"¿Qué hago yo aquí?\".
-
-# CÓDICE III DE NAG HAMMADI – LA SINfonÍA INACABADA
-
-## INTRODUCCIÓN: EL DIÁLOGO ENTRE LA PÉRDIDA Y EL ANHELO
-
-### Un libro fragmentado como espejo del alma
-#### El Códice III es, de todos los hallados en Nag Hammadi, quizás el que mejor encarna la tensión entre lo fragmentario y lo total.
-#### Es un libro que llega a nosotros roto, con páginas arrancadas, lagunas y silencios.
-#### Y sin embargo, en sus cinco tratados late una enseñanza que nos resulta extrañamente familiar: la vida es un diálogo entre lo que hemos perdido y lo que anhelamos recuperar.
-
-### Una conversación íntima sobre el origen y el destino
-#### No es un manual, sino una conversación —a veces entre un maestro y sus discípulos, a veces entre un autor y su propia alma— sobre el origen, el destino y el misterio de estar vivos.
-#### Como toda buena conversación, nos atrapa porque nos habla de nosotros.
-
----
-
-## LOS CINCO TRATADOS: UN ARCO COSMOLÓGICO Y ESPIRITUAL
-
-### Estructura general del viaje
-#### Los cinco textos no están ordenados al azar.
-#### Forman un arco que va desde el origen del cosmos hasta el diálogo íntimo del alma con su salvador.
-
----
-
-## 1. EL APÓCRIFO DE JUAN (VERSIÓN BREVE)
-
-### Función en el viaje: Revelar el error original que dio origen al mundo
-#### Es la misma historia que abre el Códice II, pero en una versión más concisa.
-#### Juan, atormentado, recibe la revelación de Jesús: el mundo no fue creado por el Dios supremo, sino por Yaldabaoth, un dios ignorante y arrogante que se cree único.
-#### El ser humano, sin embargo, lleva dentro una chispa de la luz verdadera.
-
-### Analogía moderna
-#### Es el momento en que descubres que las reglas que rigen tu vida no son leyes universales, sino el capricho de un sistema imperfecto.
-#### Es el despertar a la idea de que tu insatisfacción no es un defecto, sino un síntoma de que perteneces a otro lugar.
-
----
-
-## 2. EL EVANGELIO DE LOS EGIPCIOS (EL LIBRO SAGRADO DEL GRAN ESPÍRITU INVISIBLE)
-
-### Función en el viaje: Contemplar la danza de las tres potencias divinas
-#### Este texto es pura poesía cósmica.
-#### Describe el origen de tres poderes: el Padre, la Madre y el Hijo, que emergen del Gran Espíritu Invisible.
-#### Es un himno de alabanza a la totalidad divina, una liturgia que nos invita a sentir, más que a entender, la unidad de todo lo que existe.
-
-### Analogía moderna
-#### Es la sensación de asombro ante un cielo estrellado.
-#### Es la emoción que te recorre al escuchar una pieza musical que te hace sentir parte de algo inmenso.
-#### No se explica, se experimenta.
-
----
-
-## 3. LA EPÍSTOLA DE EUGNOSTOS EL BIENAVENTURADO
-
-### Función en el viaje: Reconocer la incapacidad humana para nombrar a Dios
-#### Eugnostos (cuyo nombre significa \"bien conocido\") dirige una carta a sus lectores.
-#### Su premisa es radical: todos los filósofos y sabios que nos precedieron fallaron al intentar comprender la naturaleza de Dios.
-#### El Dios verdadero es inefable: sin nombre, sin forma, sin nacimiento.
-#### Solo podemos acercarnos a él a través de la fe en lo invisible.
-
-### Analogía moderna
-#### Es ese momento de humildad en el que admites que hay preguntas que no tienen respuesta.
-#### El misterio no es un enemigo que hay que derrotar, sino una realidad que hay que abrazar.
-
----
-
-## 4. LA SABIDURÍA DE JESUCRISTO (SOPHIA DE JESUCRISTO)
-
-### Función en el viaje: Traducir la filosofía cósmica en diálogo personal
-#### Este texto es, en esencia, una versión \"cristianizada\" de la Epístola de Eugnostos.
-#### Toma la cosmología de Eugnostos y la pone en boca de Jesús, quien responde a las preguntas de sus discípulos.
-#### Es el mismo mensaje, pero ahora encarnado en la figura de un maestro que dialoga con nosotros.
-
-### Analogía moderna
-#### Es la diferencia entre leer un tratado de filosofía y escuchar a un amigo sabio que te explica las mismas ideas en una conversación junto al fuego.
-#### La verdad se vuelve cercana, humana, palpable.
-
----
-
-## 5. EL DIÁLOGO DEL SALVADOR
-
-### Función en el viaje: Enfrentar el miedo a la disolución y encontrar el reposo
-#### Este es el texto más fragmentario del códice, y quizás el más desgarrador.
-#### Es una serie de conversaciones entre el Salvador (Jesús) y sus discípulos, que carecen de un marco narrativo fijo y se entremezclan con episodios dramáticos.
-#### El Salvador les insta a abandonar su trabajo y permanecer en reposo para alcanzar la vida eterna.
-#### Les advierte sobre el poder del miedo y el tiempo de la disolución, pero les asegura que no deben temer.
-
-### Analogía moderna
-#### Es la angustia existencial que sentimos al contemplar nuestra propia mortalidad.
-#### El texto no te da respuestas fáciles, sino que te dice: \"No temas. Atraviesa este momento con una sola mente\".
-#### Es la voz que te susurra en medio del caos que todo pasa, y que la paz está en el centro de la tormenta.
-
----
-
-## ANECDOTARIO: EL VIAJE ACCIDENTADO DE UN CÓDICE ROTO
-
-### El regalo al sacerdote
-#### Tras el descubrimiento de 1945, el Códice III fue entregado por Muhammad Alí al sacerdote copto de su aldea, Basiliyus Abd al-Masih.
-#### Este, a su vez, se lo mostró a su hermano Raghib Andrawus, un maestro de historia local.
-
-### El camino hacia El Cairo
-#### En 1946, en medio de una venganza familiar, los hermanos confiaron los manuscritos a un sacerdote copto.
-#### Su cuñado vendió un códice —el que hoy conocemos como Códice III— al Museo Copto de El Cairo.
-#### Así comenzó su viaje desde una aldea remota hasta el reconocimiento mundial.
-
-### Un libro mutilado
-#### El Códice III es uno de los más dañados de la biblioteca.
-#### Le faltan páginas enteras: las páginas 19-20, 45-48, 79-80, 109-110 y 115-116 están perdidas para siempre.
-#### La ironía es cruel: un libro que habla de la totalidad y la plenitud nos llega roto, incompleto, como nosotros.
-
----
-
-## SÍNTESIS: NUESTRA HISTORIA DE FRAGMENTOS Y TOTALIDAD
-
-### El viaje completo de la conciencia
-#### Si leemos el Códice III como un todo, nos cuenta la historia de nuestra propia condición fragmentada:
-
-##### Descubrimos que el mundo en el que vivimos es una construcción defectuosa (Apócrifo de Juan).
-
-##### Contemplamos la belleza y el misterio de lo divino, que nos trasciende (Evangelio de los Egipcios).
-
-##### Reconocemos la incapacidad de nuestra mente para abarcar la verdad (Epístola de Eugnostos).
-
-##### Escuchamos esa misma verdad en boca de un maestro que nos habla directamente (Sabiduría de Jesucristo).
-
-##### Finalmente, nos enfrentamos al miedo y al vacío, y encontramos la paz en el reposo (Diálogo del Salvador).
-
-### ¿Por qué nos atrapa como historia propia?
-#### El Códice III no nos ofrece un sistema cerrado, sino una experiencia abierta.
-#### Sus páginas rotas son un espejo de nuestras propias lagunas: los recuerdos que hemos perdido, las preguntas sin respuesta, los momentos de silencio en los que, a pesar de todo, sentimos que hay algo más.
-#### Nos dice que la verdad no es un objeto que se posee, sino un diálogo que se vive.
-#### Y que, aunque el libro esté incompleto, la conversación aún no ha terminado.
-
-**Fin del documento**
-
-# LAS PÁGINAS PERDIDAS DEL CÓDICE III
-SÍNTESIS INTERPRETATIVA DEL CONTENIDO HIPOTÉTICO 
-
-## 1. CONTEXTUALIZACIÓN: LA FRAGMENTACIÓN COMO MENSAJE
-
-### 1.1. El Códice III llega a nosotros incompleto, con lagunas que no son accidentales.
-#### 1.1.1. La fragmentación física del manuscrito no es un mero defecto de conservación.
-#### 1.1.2. Es un reflejo de la naturaleza del conocimiento gnóstico: nunca se posee por completo, se intuye, se teje entre lo que se tiene y lo que se anhela.
-
-### 1.2. Las páginas perdidas (19-20, 45-48, 79-80, 109-110, 115-116) no son meros vacíos físicos.
-#### 1.2.1. Son **umbrales interpretativos** que nos obligan a reconstruir el mensaje desde la coherencia interna del sistema gnóstico.
-#### 1.2.2. Exigen un diálogo con otras tradiciones esotéricas: los manuscritos del Mar Muerto, las cartas de Pablo y la literatura apocalíptica.
-
-### 1.3. La pérdida misma es un símbolo.
-#### 1.3.1. El conocimiento nunca se posee por completo; se intuye, se teje entre lo que se tiene y lo que se anhela.
-#### 1.3.2. La verdad no es un objeto que se encuentra, sino un camino que se recorre.
-
----
-
-## 2. CONTENIDO HIPOTÉTICO DE LAS PÁGINAS PERDIDAS (RECONSTRUCCIÓN LÓGICA)
-
-### 2.1. Páginas 19-20 (tras el Apócrifo de Juan)
-
-#### 2.1.1. Tema hipotético: La caída de Sofía y el nacimiento de la materia como \"sombra educativa\".
-##### 2.1.1.1. Sofía no solo concibe un error; su deseo sin pareja es una **búsqueda legítima de autoconocimiento** que, al no encontrar eco en el Pléroma, genera una realidad deformada.
-##### 2.1.1.2. Yaldabaoth es descrito como un **\"dios de las apariencias\"** que construye un mundo de leyes rígidas y castigos, pero cuyo verdadero poder es ilusorio.
-##### 2.1.1.3. La materia no es mala en sí misma, sino un **\"espejo empañado\"** que refleja la luz divina de manera distorsionada.
-##### 2.1.1.4. El error no es el mundo, sino **confundir el espejo con la fuente**.
-
-#### 2.1.2. Conexión con Pablo de similitudes
-##### 2.1.2.1. Pablo, en sus cartas, habla del \"conocimiento que enorgullece\" vs. el \"amor que edifica\".
-##### 2.1.2.2. Aquí, Sofía representa el conocimiento que busca sin amor, y su caída es el precio de la soberbia intelectual.
-##### 2.1.2.3. La página perdida podría haber desarrollado esta idea, mostrando que la **gnosis auténtica** no es mera información, sino **unión amorosa con lo divino**.
-
----
-
-### 2.2. Páginas 45-48 (dentro del Evangelio de los Egipcios)
-
-#### 2.2.1. Tema hipotético: La danza de las tres potencias y el papel del silencio.
-##### 2.2.1.1. El Gran Espíritu Invisible se manifiesta en tres momentos: el Padre (pura existencia), la Madre (sabiduría creativa) y el Hijo (palabra reveladora).
-##### 2.2.1.2. Las páginas perdidas podrían haber descrito el **\"silencio\"** como una cuarta potencia, el espacio entre los tres donde el alma puede encontrar reposo.
-##### 2.2.1.3. Se menciona un himno de los ángeles que no está en las páginas conservadas, donde se canta la **\"gloria de la impermanencia\"** : todo lo que nace ha de morir, pero la muerte es solo el cambio de vestidura.
-
-#### 2.2.2. Conexión con manuscritos del Mar Muerto
-##### 2.2.2.1. En los rollos de Qumrán, el \"silencio\" es un tema clave en la comunidad esenia, que practicaba la meditación y el recogimiento.
-##### 2.2.2.2. La página perdida podría haber establecido un puente entre la liturgia celeste de los egipcios y la disciplina interior de los esenios.
-
----
-
-### 2.3. Páginas 79-80 (dentro de la Epístola de Eugnostos)
-
-#### 2.3.1. Tema hipotético: La crítica a las filosofías humanas y la revelación del \"Dios sin nombre\".
-##### 2.3.1.1. Eugnostos profundiza en la falacia de los sistemas filosóficos que pretenden atrapar a Dios en conceptos.
-##### 2.3.1.2. La página perdida podría haber incluido una **lista de nombres fallidos** (Zeus, Yahvé, Alá, Brahmán) y cómo todos ellos son máscaras del mismo inefable.
-##### 2.3.1.3. Se introduce la idea de que el **\"verdadero conocimiento\"** no es una proposición, sino un **estado de apertura**: el alma debe vaciarse de todo nombre para que lo innombrable pueda habitarla.
-
-#### 2.3.2. Conexión con Pablo de similitudes
-##### 2.3.2.1. Pablo escribe que \"ahora vemos por espejo, oscuramente; entonces veremos cara a cara\".
-##### 2.3.2.2. La página perdida podría haber sido un comentario sobre esa oscuridad, sugiriendo que la fe no es creer en lo que no se ve, sino **confiar en lo que se intuye a través de la propia nada**.
-
----
-
-### 2.4. Páginas 109-110 (dentro del Diálogo del Salvador)
-
-#### 2.4.1. Tema hipotético: El miedo a la disolución y la promesa de la \"mente única\".
-##### 2.4.1.1. El Salvador responde a las preguntas de los discípulos sobre la muerte.
-##### 2.4.1.2. Les dice que el miedo no es a la muerte, sino a **perder la identidad que creen tener**.
-##### 2.4.1.3. La identidad es una máscara que usan para sobrevivir en el mundo, pero que deben soltar.
-##### 2.4.1.4. Les promete que, cuando entren en **\"la mente única\"** , sus individualidades no se disolverán, sino que se **expandirán** hasta abarcar la totalidad del Pléroma.
-##### 2.4.1.5. La muerte es el parto hacia una vida más amplia.
-
-#### 2.4.2. Conexión con manuscritos del Mar Muerto
-##### 2.4.2.1. Los rollos de la Guerra de los Hijos de la Luz contra los Hijos de las Tinieblas hablan de una transformación final donde los justos se convierten en estrellas.
-##### 2.4.2.2. La página perdida podría haber desarrollado esta imagen, conectando la gnosis con la cosmología apocalíptica de Qumrán.
-
----
-
-### 2.5. Páginas 115-116 (cierre del Diálogo del Salvador)
-
-#### 2.5.1. Tema hipotético: La despedida del Salvador y el envío a la misión.
-##### 2.5.1.1. El Salvador se despide de los discípulos, pero no con un adiós triste, sino con una **comisión**: \"Id y contad lo que habéis visto, pero no con palabras, sino con vuestras vidas\".
-##### 2.5.1.2. Les dice que el mundo no necesita más doctrinas, sino **personas que sean la verdad que predican**.
-##### 2.5.1.3. La última página perdida podría haber contenido una **bendición cósmica** que une a todos los seres en una red de luz, donde cada alma es un nudo que sostiene el tejido del universo.
-
-#### 2.5.2. Conexión con Pablo de similitudes
-##### 2.5.2.1. Pablo, en su carta a los Filipenses, escribe: \"Haced todo sin murmuraciones ni contiendas, para que seáis irreprensibles y sencillos, hijos de Dios sin mancha en medio de una generación maligna y perversa, en la cual resplandecéis como luminares en el mundo\".
-##### 2.5.2.2. La página perdida podría haber sido una versión gnóstica de este llamado, donde el \"resplandecer\" es la manifestación de la chispa divina en la vida cotidiana.
-
----
-
-## 3. SÍNTESIS GLOBAL DEL MENSAJE DE LAS PÁGINAS PERDIDAS
-
-### 3.1. Las páginas perdidas del Códice III no añaden dogmas nuevos.
-#### 3.1.1. Profundizan la paradoja central del gnosticismo:
-##### 3.1.1.1. El mundo es una sombra, pero esa sombra es el único lugar donde podemos aprender a ver la luz.
-##### 3.1.1.2. El error de Sofía es también el origen de nuestra libertad: porque estamos caídos, podemos elegir despertar.
-##### 3.1.1.3. El Salvador no es un ser externo que nos rescata, sino la parte de nosotros que **recuerda el camino de regreso**.
-
-### 3.2. Conexión con Pablo de similitudes
-#### 3.2.1. Pablo habla de un \"cuerpo espiritual\" y de la resurrección como transformación presente.
-#### 3.2.2. Las páginas perdidas del Códice III habrían ampliado esta idea, mostrando que la resurrección no es un evento futuro, sino un **proceso continuo de despojo y vestidura**.
-#### 3.2.3. La \"similitud\" que Pablo menciona (en Romanos y 1 Corintios) es la imagen de Adán y Cristo: el primero es el hombre terreno, el segundo el hombre celestial.
-#### 3.2.4. La página perdida podría haber desarrollado la idea de que **todos llevamos ambas imágenes**, y la gnosis es el arte de elegir cuál queremos actualizar.
-
-### 3.3. Conexión con los manuscritos del Mar Muerto
-#### 3.3.1. Los rollos de Qumrán insisten en la lucha cósmica entre el bien y el mal, y en la necesidad de un conocimiento secreto para sobrevivir al juicio.
-#### 3.3.2. Las páginas perdidas del Códice III humanizan esta lucha: no es contra demonios externos, sino contra **la ignorancia que anida en nuestro propio corazón**.
-#### 3.3.3. Ambos corpus coinciden en que el **final de los tiempos es ahora**: el Reino no es un futuro lejano, sino una realidad que se despliega en cada instante de elección consciente.
-
----
-
-## 4. ADAPTACIÓN A LOS NUEVOS TIEMPOS: EL MENSAJE DE LAS PÁGINAS PERDIDAS HOY
-
-### 4.1. En una era de información saturada y fragmentación digital, las páginas perdidas del Códice III nos recuerdan que:
-#### 4.1.1. No necesitas saberlo todo; necesitas **conocerte a ti mismo** en medio del ruido.
-#### 4.1.2. El sistema (Yaldabaoth) no es un tirano externo, sino la **red de distracciones y deseos fabricados** que te impide escuchar tu propia voz.
-#### 4.1.3. La \"mente única\" es la capacidad de **integrar las múltiples facetas de tu identidad** (personal, social, cultural, espiritual) en una conciencia coherente que no se deja fragmentar por las exigencias del mercado o la política.
-
-### 4.2. La pérdida misma es una enseñanza.
-#### 4.2.1. En una cultura que valora la plenitud y el acceso total, estas páginas nos dicen que **el misterio es sagrado**.
-#### 4.2.2. Hay límites que no debemos traspasar con nuestra curiosidad ansiosa.
-#### 4.2.3. La verdad se esconde justo en los espacios en blanco donde nuestra imaginación debe trabajar.
-
-### 4.3. El llamado de Pablo de similitudes —\"resplandeced como luminares\"— adquiere un nuevo sentido.
-#### 4.3.1. En un mundo que privilegia la opacidad y la simulación, ser transparente con uno mismo y con los demás es el primer paso hacia la liberación.
-
----
-
-## 5. REFLEXIÓN FINAL: LA CONVERSACIÓN INACABADA
-
-### 5.1. Las páginas perdidas del Códice III no están perdidas para siempre; están **escritas en el silencio que dejaron**.
-### 5.2. Cada lector, al enfrentarse a los vacíos del manuscrito, se convierte en su propio copista, completando el texto con su propia experiencia, su propia angustia, su propia chispa de luz.
-### 5.3. Como dice el Diálogo del Salvador: \"No temas. Atraviesa este momento con una sola mente\".
-#### 5.3.1. Eso es lo que las páginas perdidas nos piden: que **atravesemos el misterio con la mente unificada**.
-#### 5.3.2. Confiando en que, aunque el libro esté roto, la conversación entre el alma y su origen aún no ha terminado.
-
-**Fin de la síntesis interpretativa**`;
-
-        // ============================================================
-        // MOTOR DE PARSEO Y RENDERIZADO (COPIADO FIEL)
-        // ============================================================
-        function parsear(texto) {
+        // ==================== CONTENIDO (4 BLOQUES) ====================
+        const textoOriginal = `# ÍNDICE – BIBLIOTECA DE NAG HAMMADI
+
+## 1. INTRODUCCIÓN GENERAL
+### 1.1. La Biblioteca de Nag Hammadi
+### 1.2. Composición de la colección
+### 1.3. Descubrimiento (1945)
+### 1.4. Importancia histórica y teológica
+
+## 2. CÓDICE I – CÓDICE JUNG
+### 2.1. PRESENTACIÓN GENERAL
+#### 2.1.1. Naturaleza y significado del manuscrito
+#### 2.1.2. Historia y humanidad del objeto
+### 2.2. LOS TEXTOS DEL CÓDICE I: UN VIAJE INTERIOR EN CINCO ACTOS
+#### 2.2.1. Estructura y propósito del viaje espiritual
+##### 2.2.1.1. Texto 1: La Oración del Apóstol Pablo (NHC I,1)
+##### 2.2.1.2. Texto 2: El Apócrifo de Santiago (NHC I,2)
+##### 2.2.1.3. Texto 3: El Evangelio de la Verdad (NHC I,3)
+##### 2.2.1.4. Texto 4: El Tratado sobre la Resurrección (NHC I,4)
+##### 2.2.1.5. Texto 5: El Tratado Tripartito (NHC I,5)
+### 2.3. ANECDOTARIO
+#### 2.3.1. El descubrimiento fortuito (diciembre de 1945)
+#### 2.3.2. El viaje del Códice
+#### 2.3.3. El Códice Jung (invierno de 1947-1948)
+#### 2.3.4. La mano inexperta
+### 2.4. LA TENSIÓN: EL SERMÓN DE UN OBJETO IMPERFECTO
+#### 2.4.1. La fuerza en la tensión
+#### 2.4.2. Lo divino en lo humano
+#### 2.4.3. El conocimiento prohibido
+#### 2.4.4. Un viaje personal
+### 2.5. REFLEXIÓN FINAL
+#### 2.5.1. El Códice I como experiencia vivida
+
+## 3. CÓDICE II – LA ANTOLOGÍA DE LA RESISTENCIA
+### 3.1. INTRODUCCIÓN: EL VIAJE EN SIETE ESTACIONES
+#### 3.1.1. Estructura y propósito del códice
+### 3.2. APÓCRIFO DE JUAN (NHC II,1) – EL ORIGEN DEL ERROR
+#### 3.2.1. Función en el viaje
+#### 3.2.2. Contenido
+#### 3.2.3. Analogía moderna
+### 3.3. EVANGELIO DE TOMÁS (NHC II,2) – LAS PALABRAS DEL GEMELO
+#### 3.3.1. Función en el viaje
+#### 3.3.2. Contenido
+#### 3.3.3. Analogía moderna
+#### 3.3.4. LOS 114 DICHOS DEL EVANGELIO DE TOMÁS
+##### 3.3.4.1. Dicho 1 – [Clave: Interpretación, Vida eterna]
+##### 3.3.4.2. Dicho 2 – [Clave: Búsqueda, Turbación, Reposo]
+##### 3.3.4.3. Dicho 3 – [Clave: Reino interior, Autoconocimiento]
+##### 3.3.4.4. Dicho 4 – [Clave: Humildad, Inversión, Unidad]
+##### 3.3.4.5. Dicho 5 – [Clave: Revelación, Oculto, Conocimiento]
+##### 3.3.4.6. Dicho 6 – [Clave: Verdad, Ayuno, Oración]
+##### 3.3.4.7. Dicho 7 – [Clave: Transformación, León, Humano]
+##### 3.3.4.8. Dicho 8 – [Clave: Sabiduría, Elección, Reino]
+##### 3.3.4.9. Dicho 9 – [Clave: Siembra, Tierra buena, Cosecha]
+##### 3.3.4.10. Dicho 10 – [Clave: Fuego, Juicio, Vigilancia]
+##### 3.3.4.11. Dicho 11 – [Clave: Transitoriedad, Muerte, Vida]
+##### 3.3.4.12. Dicho 12 – [Clave: Jacob, Autoridad, Justicia]
+##### 3.3.4.13. Dicho 13 – [Clave: Identidad, Revelación, Tomás]
+##### 3.3.4.14. Dicho 14 – [Clave: Pureza, Palabra, Interior]
+##### 3.3.4.15. Dicho 15 – [Clave: Adoración, Origen divino]
+##### 3.3.4.16. Dicho 16 – [Clave: Conflicto, División, Soledad]
+##### 3.3.4.17. Dicho 17 – [Clave: Inefable, Promesa, Misterio]
+##### 3.3.4.18. Dicho 18 – [Clave: Origen, Fin, Bendición]
+##### 3.3.4.19. Dicho 19 – [Clave: Preexistencia, Paraíso, Eternidad]
+##### 3.3.4.20. Dicho 20 – [Clave: Mostaza, Reino, Crecimiento]
+##### 3.3.4.21. Dicho 21 – [Clave: Desapego, Vigilancia, Ladrón]
+##### 3.3.4.22. Dicho 22 – [Clave: Unidad, Androginia, Transformación]
+##### 3.3.4.23. Dicho 23 – [Clave: Elección, Minoría, Unidad]
+##### 3.3.4.24. Dicho 24 – [Clave: Luz interior, Iluminación]
+##### 3.3.4.25. Dicho 25 – [Clave: Amor, Hermano, Protección]
+##### 3.3.4.26. Dicho 26 – [Clave: Hipocresía, Autoexamen, Juicio]
+##### 3.3.4.27. Dicho 27 – [Clave: Ayuno, Sistema, Reino]
+##### 3.3.4.28. Dicho 28 – [Clave: Ebriedad, Ceguera, Despertar]
+##### 3.3.4.29. Dicho 29 – [Clave: Espíritu, Carne, Paradoja]
+##### 3.3.4.30. Dicho 30 – [Clave: Inmanencia, Divinidad, Presencia]
+##### 3.3.4.31. Dicho 31 – [Clave: Aceptación, Profeta, Patria]
+##### 3.3.4.32. Dicho 32 – [Clave: Fortaleza, Visibilidad, Verdad]
+##### 3.3.4.33. Dicho 33 – [Clave: Proclamación, Luz, Evangelio]
+##### 3.3.4.34. Dicho 34 – [Clave: Ceguera, Guía, Error]
+##### 3.3.4.35. Dicho 35 – [Clave: Poder, Atadura, Saqueo]
+##### 3.3.4.36. Dicho 36 – [Clave: Ansiedad, Providencia, Confianza]
+##### 3.3.4.37. Dicho 37 – [Clave: Desnudez, Vergüenza, Visión]
+##### 3.3.4.38. Dicho 38 – [Clave: Búsqueda, Ausencia, Anhelo]
+##### 3.3.4.39. Dicho 39 – [Clave: Clérigos, Conocimiento, Hipocresía]
+##### 3.3.4.40. Dicho 40 – [Clave: Falsedad, Raíz, Destrucción]
+##### 3.3.4.41. Dicho 41 – [Clave: Capacidad, Abundancia, Justicia]
+##### 3.3.4.42. Dicho 42 – [Clave: Peregrino, Desapego, Paso]
+##### 3.3.4.43. Dicho 43 – [Clave: Contradicción, Juicio, Fariseos]
+##### 3.3.4.44. Dicho 44 – [Clave: Blasfemia, Perdón, Espíritu]
+##### 3.3.4.45. Dicho 45 – [Clave: Corazón, Tesoro, Acción]
+##### 3.3.4.46. Dicho 46 – [Clave: Juan, Grandeza, Inocencia]
+##### 3.3.4.47. Dicho 47 – [Clave: Lealtad, Renovación, Odres]
+##### 3.3.4.48. Dicho 48 – [Clave: Paz, Poder, Fe]
+##### 3.3.4.49. Dicho 49 – [Clave: Soledad, Elección, Reino]
+##### 3.3.4.50. Dicho 50 – [Clave: Luz, Origen, Reposo]
+##### 3.3.4.51. Dicho 51 – [Clave: Inmanencia, Presente, Reino]
+##### 3.3.4.52. Dicho 52 – [Clave: Profetas, Viviente, Ignorancia]
+##### 3.3.4.53. Dicho 53 – [Clave: Circuncisión, Espiritual, Provecho]
+##### 3.3.4.54. Dicho 54 – [Clave: Pobreza, Reino, Bendición]
+##### 3.3.4.55. Dicho 55 – [Clave: Odio, Familia, Discipulado]
+##### 3.3.4.56. Dicho 56 – [Clave: Sistema, Muerte, Desapego]
+##### 3.3.4.57. Dicho 57 – [Clave: Cosecha, Juicio, Paciencia]
+##### 3.3.4.58. Dicho 58 – [Clave: Sufrimiento, Vida, Bendición]
+##### 3.3.4.59. Dicho 59 – [Clave: Vigilia, Muerte, Atención]
+##### 3.3.4.60. Dicho 60 – [Clave: Reposo, Muerte, Samaritano]
+##### 3.3.4.61. Dicho 61 – [Clave: Dualidad, Igualdad, Salomé]
+##### 3.3.4.62. Dicho 62 – [Clave: Misterio, Discreción, Dignidad]
+##### 3.3.4.63. Dicho 63 – [Clave: Riqueza, Vanidad, Muerte]
+##### 3.3.4.64. Dicho 64 – [Clave: Banquete, Excusa, Invitación]
+##### 3.3.4.65. Dicho 65 – [Clave: Viña, Heredero, Asesinato]
+##### 3.3.4.66. Dicho 66 – [Clave: Piedra, Rechazo, Fundamento]
+##### 3.3.4.67. Dicho 67 – [Clave: Autoconocimiento, Sabiduría, Vacío]
+##### 3.3.4.68. Dicho 68 – [Clave: Persecución, Bendición, Odio]
+##### 3.3.4.69. Dicho 69 – [Clave: Persecución, Hambre, Bendición]
+##### 3.3.4.70. Dicho 70 – [Clave: Interioridad, Salvación, Autoconocimiento]
+##### 3.3.4.71. Dicho 71 – [Clave: Destrucción, Templo, Autoridad]
+##### 3.3.4.72. Dicho 72 – [Clave: Desapego, Herencia, Justicia]
+##### 3.3.4.73. Dicho 73 – [Clave: Cosecha, Misión, Oración]
+##### 3.3.4.74. Dicho 74 – [Clave: Superficialidad, Compromiso, Verdad]
+##### 3.3.4.75. Dicho 75 – [Clave: Soledad, Unión, Alcoba]
+##### 3.3.4.76. Dicho 76 – [Clave: Perla, Renuncia, Tesoro]
+##### 3.3.4.77. Dicho 77 – [Clave: Panenteísmo, Omnipresencia, Luz]
+##### 3.3.4.78. Dicho 78 – [Clave: Apariencia, Lujo, Gobernantes]
+##### 3.3.4.79. Dicho 79 – [Clave: Familia, Palabra, Obediencia]
+##### 3.3.4.80. Dicho 80 – [Clave: Sistema, Cuerpo, Conocimiento]
+##### 3.3.4.81. Dicho 81 – [Clave: Riqueza, Poder, Renuncia]
+##### 3.3.4.82. Dicho 82 – [Clave: Cercanía, Fuego, Juicio]
+##### 3.3.4.83. Dicho 83 – [Clave: Imagen, Luz, Revelación]
+##### 3.3.4.84. Dicho 84 – [Clave: Reflejo, Identidad, Eternidad]
+##### 3.3.4.85. Dicho 85 – [Clave: Adán, Muerte, Dignidad]
+##### 3.3.4.86. Dicho 86 – [Clave: Desarraigo, Sacrificio, Humanidad]
+##### 3.3.4.87. Dicho 87 – [Clave: Dependencia, Maldición, Autonomía]
+##### 3.3.4.88. Dicho 88 – [Clave: Ángeles, Reciprocidad, Transparencia]
+##### 3.3.4.89. Dicho 89 – [Clave: Interioridad, Pureza, Hipocresía]
+##### 3.3.4.90. Dicho 90 – [Clave: Yugo, Mansedumbre, Reposo]
+##### 3.3.4.91. Dicho 91 – [Clave: Ignorancia, Inmanencia, Rostro]
+##### 3.3.4.92. Dicho 92 – [Clave: Búsqueda, Comunicación, Oportunidad]
+##### 3.3.4.93. Dicho 93 – [Clave: Discreción, Juicio, Valor]
+##### 3.3.4.94. Dicho 94 – [Clave: Búsqueda, Perseverancia, Puerta]
+##### 3.3.4.95. Dicho 95 – [Clave: Generosidad, Desinterés, Préstamo]
+##### 3.3.4.96. Dicho 96 – [Clave: Levadura, Reino, Expansión]
+##### 3.3.4.97. Dicho 97 – [Clave: Pérdida, Inconsciencia, Vacío]
+##### 3.3.4.98. Dicho 98 – [Clave: Violencia, Eficacia, Reino]
+##### 3.3.4.99. Dicho 99 – [Clave: Familia espiritual, Voluntad, Discipulado]
+##### 3.3.4.100. Dicho 100 – [Clave: Tributo, Separación, Deber]
+##### 3.3.4.101. Dicho 101 – [Clave: Odio, Familia espiritual, Madre verdadera]
+##### 3.3.4.102. Dicho 102 – [Clave: Clérigos, Hipocresía, Obstáculo]
+##### 3.3.4.103. Dicho 103 – [Clave: Vigilancia, Prevención, Ladrón]
+##### 3.3.4.104. Dicho 104 – [Clave: Ayuno, Novio, Tiempo]
+##### 3.3.4.105. Dicho 105 – [Clave: Parentesco, Juicio, Identidad]
+##### 3.3.4.106. Dicho 106 – [Clave: Unidad, Transformación, Poder]
+##### 3.3.4.107. Dicho 107 – [Clave: Pastor, Oveja, Amor preferente]
+##### 3.3.4.108. Dicho 108 – [Clave: Comunión, Semejanza, Revelación]
+##### 3.3.4.109. Dicho 109 – [Clave: Tesoro, Ignorancia, Descubrimiento]
+##### 3.3.4.110. Dicho 110 – [Clave: Sistema, Renuncia, Mundo]
+##### 3.3.4.111. Dicho 111 – [Clave: Cosmología, Presencia, Eternidad]
+##### 3.3.4.112. Dicho 112 – [Clave: Dependencia, Carne, Alma]
+##### 3.3.4.113. Dicho 113 – [Clave: Reino presente, Invisibilidad, Expectativa]
+##### 3.3.4.114. Dicho 114 – [Clave: María, Igualdad, Transformación]
+### 3.4. EVANGELIO DE FELIPE (NHC II,3) – EL SACRAMENTO DEL CONOCIMIENTO
+#### 3.4.1. Función en el viaje
+#### 3.4.2. Contenido
+#### 3.4.3. Analogía moderna
+### 3.5. HIPÓSTASIS DE LOS ARCONTES (NHC II,4) – LA REALIDAD DE LOS OPRESORES
+#### 3.5.1. Función en el viaje
+#### 3.5.2. Contenido
+#### 3.5.3. Analogía moderna
+### 3.6. SOBRE EL ORIGEN DEL MUNDO (NHC II,5) – LA COSMOVISIÓN TOTAL
+#### 3.6.1. Función en el viaje
+#### 3.6.2. Contenido
+#### 3.6.3. Analogía moderna
+### 3.7. EXÉGESIS DEL ALMA (NHC II,6) – LA CAÍDA Y EL REGRESO
+#### 3.7.1. Función en el viaje
+#### 3.7.2. Contenido
+#### 3.7.3. Analogía moderna
+### 3.8. LIBRO DE TOMÁS EL CONTENDIENTE (NHC II,7) – LA LLAMADA FINAL
+#### 3.8.1. Función en el viaje
+#### 3.8.2. Contenido
+#### 3.8.3. Analogía moderna
+### 3.9. ANECDOTARIO DEL CÓDICE II
+#### 3.9.1. El hallazgo y la pérdida
+#### 3.9.2. El rescate académico
+#### 3.9.3. El lenguaje mezclado
+### 3.10. SÍNTESIS DEL CÓDICE II
+#### 3.10.1. La historia de nuestra liberación (7 pasos)
+
+## 4. CÓDICE III – LA SINFONÍA INACABADA
+### 4.1. INTRODUCCIÓN
+#### 4.1.1. La fragmentación como mensaje
+### 4.2. LOS CINCO TRATADOS
+#### 4.2.1. El Apócrifo de Juan (versión breve)
+##### 4.2.1.1. Función en el viaje
+##### 4.2.1.2. Contenido
+##### 4.2.1.3. Analogía moderna
+#### 4.2.2. El Evangelio de los Egipcios
+##### 4.2.2.1. Función en el viaje
+##### 4.2.2.2. Contenido
+##### 4.2.2.3. Analogía moderna
+#### 4.2.3. La Epístola de Eugnostos el Bienaventurado
+##### 4.2.3.1. Función en el viaje
+##### 4.2.3.2. Contenido
+##### 4.2.3.3. Analogía moderna
+#### 4.2.4. La Sabiduría de Jesucristo
+##### 4.2.4.1. Función en el viaje
+##### 4.2.4.2. Contenido
+##### 4.2.4.3. Analogía moderna
+#### 4.2.5. El Diálogo del Salvador
+##### 4.2.5.1. Función en el viaje
+##### 4.2.5.2. Contenido
+##### 4.2.5.3. Analogía moderna
+### 4.3. ANECDOTARIO DEL CÓDICE III
+#### 4.3.1. El regalo al sacerdote
+#### 4.3.2. El camino hacia El Cairo
+#### 4.3.3. Un libro mutilado
+### 4.4. SÍNTESIS DEL CÓDICE III
+#### 4.4.1. La historia de nuestra condición fragmentada (5 pasos)
+
+## 5. CÓDICE IV – EL DÍPTICO DEL ORIGEN Y EL DESTINO
+### 5.1. INTRODUCCIÓN
+#### 5.1.1. La parquedad como espejismo
+### 5.2. LOS DOS TRATADOS
+#### 5.2.1. El Apócrifo de Juan (versión larga)
+##### 5.2.1.1. Función en el viaje
+##### 5.2.1.2. Contenido
+##### 5.2.1.3. Analogía moderna
+#### 5.2.2. El Evangelio de los Egipcios
+##### 5.2.2.1. Función en el viaje
+##### 5.2.2.2. Contenido
+##### 5.2.2.3. Analogía moderna
+### 5.3. LA DANZA DE LAS VERSIONES
+#### 5.3.1. El eco de Juan
+#### 5.3.2. El himno compartido
+#### 5.3.3. La mano del copista
+### 5.4. ANECDOTARIO DEL CÓDICE IV
+#### 5.4.1. Un descubrimiento violento
+#### 5.4.2. El viaje a El Cairo
+#### 5.4.3. Un códice frágil
+### 5.5. SÍNTESIS DEL CÓDICE IV
+#### 5.5.1. La historia de nuestra dualidad (2 pasos)
+
+## 6. CÓDICE V – EL CICLO DE REVELACIONES Y DESPEDIDAS
+### 6.1. INTRODUCCIÓN
+#### 6.1.1. La preparación para la muerte
+### 6.2. LOS CINCO TRATADOS
+#### 6.2.1. Eugnostos el Bienaventurado (NHC V,1)
+##### 6.2.1.1. Función en el viaje
+##### 6.2.1.2. Contenido
+##### 6.2.1.3. Analogía moderna
+#### 6.2.2. El Apocalipsis de Pablo (NHC V,2)
+##### 6.2.2.1. Función en el viaje
+##### 6.2.2.2. Contenido
+##### 6.2.2.3. Analogía moderna
+#### 6.2.3. El Primer Apocalipsis de Santiago (NHC V,3)
+##### 6.2.3.1. Función en el viaje
+##### 6.2.3.2. Contenido
+##### 6.2.3.3. Analogía moderna
+#### 6.2.4. El Segundo Apocalipsis de Santiago (NHC V,4)
+##### 6.2.4.1. Función en el viaje
+##### 6.2.4.2. Contenido
+##### 6.2.4.3. Analogía moderna
+#### 6.2.5. El Apocalipsis de Adán (NHC V,5)
+##### 6.2.5.1. Función en el viaje
+##### 6.2.5.2. Contenido
+##### 6.2.5.3. Analogía moderna
+### 6.3. ANECDOTARIO DEL CÓDICE V
+#### 6.3.1. El hallazgo y el olvido
+#### 6.3.2. Un códice mutilado
+#### 6.3.3. Un orden deliberado
+### 6.4. SÍNTESIS DEL CÓDICE V
+#### 6.4.1. La historia de nuestra preparación para el final (5 pasos)
+
+## 7. CÓDICE VI, VII Y VIII – LA TRILOGÍA DE LA DIVERSIDAD
+### 7.1. INTRODUCCIÓN GENERAL
+#### 7.1.1. La diversidad gnóstica
+### 7.2. CÓDICE VI – EL GABINETE DE CURIOSIDADES ESPIRITUALES
+#### 7.2.1. Función en el viaje
+#### 7.2.2. Textos y Elementos Clave
+##### 7.2.2.1. Los Hechos de Pedro y los Doce Apóstoles (NHC VI,1)
+##### 7.2.2.2. El Trueno, Mente Perfecta (NHC VI,2)
+##### 7.2.2.3. Enseñanza Autoritativa (NHC VI,3)
+##### 7.2.2.4. El Concepto de nuestro Gran Poder (NHC VI,4)
+##### 7.2.2.5. La República de Platón (NHC VI,5)
+##### 7.2.2.6. El Discurso sobre el Ogdoada y la Eneada (NHC VI,6)
+##### 7.2.2.7. La Oración de Acción de Gracias (NHC VI,7)
+##### 7.2.2.8. Fragmento del Tratado Hermético "Asclepio" (NHC VI,8)
+#### 7.2.3. Anecdotario del Códice VI
+### 7.3. CÓDICE VII – EL LIBRO DE LAS REVELACIONES DRAMÁTICAS
+#### 7.3.1. Función en el viaje
+#### 7.3.2. Textos y Elementos Clave
+##### 7.3.2.1. El Apocalipsis de Pedro (NHC VII,1)
+##### 7.3.2.2. Las Enseñanzas de Silvano (NHC VII,2)
+##### 7.3.2.3. Los Tres Pilares (NHC VII,3)
+#### 7.3.3. Anecdotario del Códice VII
+### 7.4. CÓDICE VIII – EL TRATADO DEL VIAJE DEL ALMA
+#### 7.4.1. Función en el viaje
+#### 7.4.2. Textos y Elementos Clave
+##### 7.4.2.1. La Carta de Pedro a Felipe (NHC VIII,1)
+##### 7.4.2.2. Zoostrianos (NHC VIII,1)
+#### 7.4.3. Anecdotario del Códice VIII
+
+## 8. CÓDICES IX, X, XI Y XII – EL TESTIMONIO DE LOS ÚLTIMOS
+### 8.1. INTRODUCCIÓN GENERAL
+#### 8.1.1. La tradición que se despide
+### 8.2. CÓDICE IX – EL LIBRO DE LA RESISTENCIA SILENCIOSA
+#### 8.2.1. Función en el viaje
+#### 8.2.2. Textos y Elementos Clave
+##### 8.2.2.1. Melquisedec (NHC IX,1)
+##### 8.2.2.2. El Pensamiento de Norea (NHC IX,2)
+##### 8.2.2.3. El Testimonio de la Verdad (NHC IX,3)
+#### 8.2.3. Anecdotario del Códice IX
+### 8.3. CÓDICE X – EL LIBRO DEL VIAJE DEL ALMA
+#### 8.3.1. Función en el viaje
+#### 8.3.2. Texto y Elementos Clave
+##### 8.3.2.1. Marsanes (NHC X,1)
+#### 8.3.3. Anecdotario del Códice X
+### 8.4. CÓDICE XI – EL LIBRO DE LA COMUNIDAD Y EL EXTRANJERO
+#### 8.4.1. Función en el viaje
+#### 8.4.2. Textos y Elementos Clave
+##### 8.4.2.1. La Interpretación del Conocimiento (NHC XI,1)
+##### 8.4.2.2. Una Exposición Valentiniana (NHC XI,2)
+##### 8.4.2.3. Sobre el Ungimiento, Sobre el Bautismo (A y B), Sobre la Eucaristía (A y B)
+##### 8.4.2.4. Alógenes (NHC XI,3)
+##### 8.4.2.5. Hipsifrone (NHC XI,4)
+#### 8.4.3. Anecdotario del Códice XI
+### 8.5. CÓDICE XII – EL LIBRO DE LOS FRAGMENTOS
+#### 8.5.1. Función en el viaje
+#### 8.5.2. Textos y Elementos Clave
+##### 8.5.2.1. Las Sentencias de Sexto (NHC XII,1)
+##### 8.5.2.2. El Evangelio de la Verdad (NHC XII,2)
+##### 8.5.2.3. Fragmentos de procedencia desconocida (NHC XII,3)
+#### 8.5.3. Anecdotario del Códice XII
+### 8.6. SÍNTESIS GLOBAL DE LOS ÚLTIMOS CÓDICES (IX-XII)
+#### 8.6.1. La historia de una tradición que se despide (7 pasos)
+
+## 9. REFLEXIÓN FINAL DE TODA LA BIBLIOTECA
+### 9.1. La fragilidad de la memoria y la chispa eterna
+#### 9.1.1. El testimonio de los códices
+#### 9.1.2. La búsqueda incesante de significado
+
+# SÍNTESIS DE LA INVESTIGACIÓN (Códices I al XII)
+
+## 1. INTRODUCCIÓN GENERAL
+### 1.1. La Biblioteca de Nag Hammadi es una colección de antiguos manuscritos, en su mayoría de carácter gnóstico, descubierta en 1945 cerca de la ciudad de Nag Hammadi, en el Alto Egipto. Se trata de una de las colecciones de textos antiguos más importantes del siglo XX, comparable en relevancia a los Manuscritos de Qumrán.
+### 1.2. La colección está compuesta por doce códices de papiro encuadernados en piel, más los fragmentos de un decimotercero, que suman alrededor de 1.200 páginas de escritura en copto. Se cree que la mayoría son traducciones de originales en griego.
+### 1.3. Los manuscritos fueron hallados en diciembre de 1945 por unos campesinos encabezados por Muhammad Alí al-Samman, que buscaban fertilizante cerca de una gruta en el macizo montañoso de Jabal al-Tarif.
+### 1.4. Estos textos son cruciales porque revelan el gnosticismo de primera mano, amplían la historia del cristianismo primitivo mostrando su diversidad y son testimonios directos de escritos excluidos del canon bíblico oficial.
+
+## 2. CÓDICE I – CÓDICE JUNG
+### 2.1. PRESENTACIÓN GENERAL
+#### 2.1.1. El Códice I, conocido también como Códice Jung, es mucho más que un simple libro antiguo. Es un objeto que respira la tensión de su propia creación y un testimonio fascinante de cómo las ideas más profundas sobre la existencia humana pueden ser transmitidas a través de un objeto físico, con todas sus imperfecciones y misterios.
+#### 2.1.2. Su historia, desde la forma en que fue manufacturado hasta el viaje que emprendió para llegar a nosotros, está llena de anécdotas que nos permiten sentir la humanidad de quienes lo crearon y custodiaron.
+### 2.2. LOS TEXTOS DEL CÓDICE I: UN VIAJE INTERIOR EN CINCO ACTOS
+#### 2.2.1. El Códice I contiene cinco textos, cuidadosamente seleccionados y ordenados para guiar al lector en un viaje espiritual. Cada texto aborda una faceta distinta de la búsqueda de la verdad y la comprensión del ser.
+##### 2.2.1.1. Texto 1: La Oración del Apóstol Pablo (NHC I,1) – función: puerta de entrada, invocación.
+##### 2.2.1.2. Texto 2: El Apócrifo de Santiago (NHC I,2) – carta secreta, enseñanzas privadas.
+##### 2.2.1.3. Texto 3: El Evangelio de la Verdad (NHC I,3) – corazón del códice, tratado poético sobre gnosis.
+##### 2.2.1.4. Texto 4: El Tratado sobre la Resurrección (NHC I,4) – carta a Regino, la resurrección como realidad presente.
+##### 2.2.1.5. Texto 5: El Tratado Tripartito (NHC I,5) – tratado teológico sistemático, cosmogonía.
+### 2.3. ANECDOTARIO
+#### 2.3.1. Descubrimiento fortuito en diciembre de 1945.
+#### 2.3.2. Viaje del códice: Albert Eid, Jean Doresse, Togo Mina.
+#### 2.3.3. Adquirido por el Instituto Jung en 1947-1948.
+#### 2.3.4. Mano inexperta del copista, evidencias de correcciones.
+### 2.4. LA TENSIÓN: EL SERMÓN DE UN OBJETO IMPERFECTO
+#### 2.4.1. Tensión entre contenido sublime y forma física defectuosa.
+#### 2.4.2. Lo divino en lo humano: paradoja del Pléroma y la materia.
+#### 2.4.3. Conocimiento prohibido, resistencia a la ortodoxia.
+#### 2.4.4. Viaje personal de autodescubrimiento.
+### 2.5. REFLEXIÓN FINAL
+#### 2.5.1. El Códice I como experiencia vivida, no solo leída.
+
+## 3. CÓDICE II – LA ANTOLOGÍA DE LA RESISTENCIA
+### 3.1. INTRODUCCIÓN: EL VIAJE EN SIETE ESTACIONES
+#### 3.1.1. Siete textos ordenados en espiral de liberación.
+### 3.2. APÓCRIFO DE JUAN (NHC II,1) – EL ORIGEN DEL ERROR
+#### 3.2.1. Revela la verdadera naturaleza de la realidad.
+#### 3.2.2. Yaldabaoth, el dios ignorante, crea el mundo material.
+#### 3.2.3. Analogía: despertar a la ilusión del sistema.
+### 3.3. EVANGELIO DE TOMÁS (NHC II,2) – LAS PALABRAS DEL GEMELO
+#### 3.3.1. Buscar la verdad en el interior, no en dogmas.
+#### 3.3.2. 114 dichos (logia) atribuidos a Jesús.
+#### 3.3.3. Analogía: aforismos que invitan a la reflexión personal.
+#### 3.3.4. (Los 114 dichos se desarrollan en el bloque "DOCUMENTO COMPLETO")
+### 3.4. EVANGELIO DE FELIPE (NHC II,3) – EL SACRAMENTO DEL CONOCIMIENTO
+#### 3.4.1. Lo sagrado está en la unión.
+#### 3.4.2. Sacramentos como puentes hacia lo divino.
+#### 3.4.3. Analogía: rituales como vehículos transformadores.
+### 3.5. HIPÓSTASIS DE LOS ARCONTES (NHC II,4) – LA REALIDAD DE LOS OPRESORES
+#### 3.5.1. Identificar al enemigo: la ignorancia y el poder.
+#### 3.5.2. Relectura del Génesis, arcontes como gobernantes del mundo material.
+#### 3.5.3. Analogía: reconocer fuerzas que se benefician de la confusión.
+### 3.6. SOBRE EL ORIGEN DEL MUNDO (NHC II,5) – LA COSMOVISIÓN TOTAL
+#### 3.6.1. Entender el mapa del cosmos para encontrar el lugar propio.
+#### 3.6.2. Texto enciclopédico sobre creación, Eros y Psique.
+#### 3.6.3. Analogía: no eres un accidente, eres una chispa divina.
+### 3.7. EXÉGESIS DEL ALMA (NHC II,6) – LA CAÍDA Y EL REGRESO
+#### 3.7.1. Historia del alma como mujer caída y prostituida.
+#### 3.7.2. Clamor desde el fondo, redención por el amor.
+#### 3.7.3. Analogía: nuestra propia historia de búsqueda y rescate.
+### 3.8. LIBRO DE TOMÁS EL CONTENDIENTE (NHC II,7) – LA LLAMADA FINAL
+#### 3.8.1. Confrontación definitiva: conocerte a ti mismo.
+#### 3.8.2. Diálogo entre Jesús y su gemelo Judas Tomás.
+#### 3.8.3. Analogía: enfrentarse al espejo interior.
+### 3.9. ANECDOTARIO DEL CÓDICE II
+#### 3.9.1. Hallazgo y pérdida, venta en el mercado de El Cairo.
+#### 3.9.2. Rescate académico por Gilles Quispel.
+#### 3.9.3. Lenguaje mezclado (dialectos copto).
+### 3.10. SÍNTESIS DEL CÓDICE II
+#### 3.10.1. La historia de nuestra liberación en 7 pasos (Apócrifo de Juan → Evangelio de Tomás → Felipe → Arcontes → Origen del Mundo → Exégesis → Tomás el Contendiente).
+
+## 4. CÓDICE III – LA SINFONÍA INACABADA
+### 4.1. INTRODUCCIÓN
+#### 4.1.1. La fragmentación como mensaje: un libro roto, incompleto.
+### 4.2. LOS CINCO TRATADOS
+#### 4.2.1. Apócrifo de Juan (versión breve): revela el error original.
+#### 4.2.2. Evangelio de los Egipcios: poesía cósmica, tres potencias divinas.
+#### 4.2.3. Epístola de Eugnostos: reconoce la incapacidad humana para nombrar a Dios.
+#### 4.2.4. Sabiduría de Jesucristo: versión cristianizada de Eugnostos.
+#### 4.2.5. Diálogo del Salvador: enfrentar el miedo a la disolución.
+### 4.3. ANECDOTARIO DEL CÓDICE III
+#### 4.3.1. Regalo al sacerdote Basiliyus Abd al-Masih.
+#### 4.3.2. Viaje a El Cairo, venta al Museo Copto.
+#### 4.3.3. Libro mutilado: páginas perdidas (19-20, 45-48, etc.).
+### 4.4. SÍNTESIS DEL CÓDICE III
+#### 4.4.1. Historia de nuestra condición fragmentada en 5 pasos.
+
+## 5. CÓDICE IV – EL DÍPTICO DEL ORIGEN Y EL DESTINO
+### 5.1. INTRODUCCIÓN
+#### 5.1.1. Aparente parquedad (solo dos textos), pero esencial.
+### 5.2. LOS DOS TRATADOS
+#### 5.2.1. Apócrifo de Juan (versión larga): desvela la conspiración cósmica.
+#### 5.2.2. Evangelio de los Egipcios: himno de ascenso y restauración.
+### 5.3. LA DANZA DE LAS VERSIONES
+#### 5.3.1. Eco de Juan: diferencias con la versión del Códice II.
+#### 5.3.2. Himno compartido con el Códice III.
+#### 5.3.3. Mano del copista: páginas en blanco.
+### 5.4. ANECDOTARIO DEL CÓDICE IV
+#### 5.4.1. Descubrimiento violento.
+#### 5.4.2. Viaje a El Cairo.
+#### 5.4.3. Códice frágil.
+### 5.5. SÍNTESIS DEL CÓDICE IV
+#### 5.5.1. Historia de nuestra dualidad (2 pasos).
+
+## 6. CÓDICE V – EL CICLO DE REVELACIONES Y DESPEDIDAS
+### 6.1. INTRODUCCIÓN
+#### 6.1.1. Preparación para la muerte como culminación de la verdad.
+### 6.2. LOS CINCO TRATADOS
+#### 6.2.1. Eugnostos el Bienaventurado: el Dios inefable.
+#### 6.2.2. Apocalipsis de Pablo: ascenso del alma a través de los cielos.
+#### 6.2.3. Primer Apocalipsis de Santiago: preparación para el martirio.
+#### 6.2.4. Segundo Apocalipsis de Santiago: descripción del martirio.
+#### 6.2.5. Apocalipsis de Adán: revelación a Set sobre el Iluminador.
+### 6.3. ANECDOTARIO DEL CÓDICE V
+#### 6.3.1. Hallazgo y olvido.
+#### 6.3.2. Códice mutilado.
+#### 6.3.3. Orden deliberado de los textos.
+### 6.4. SÍNTESIS DEL CÓDICE V
+#### 6.4.1. Preparación para el final en 5 pasos.
+
+## 7. CÓDICE VI, VII Y VIII – LA TRILOGÍA DE LA DIVERSIDAD
+### 7.1. INTRODUCCIÓN GENERAL
+#### 7.1.1. Los códices más eclécticos: mezcla de gnosticismo, hermetismo, platonismo.
+### 7.2. CÓDICE VI – EL GABINETE DE CURIOSIDADES ESPIRITUALES
+#### 7.2.1. Función: mostrar que la verdad tiene muchas máscaras.
+#### 7.2.2. Textos: Hechos de Pedro, El Trueno, Enseñanza Autoritativa, Concepto del Gran Poder, República de Platón, Discurso sobre la Ogdóada, Oración de Acción de Gracias, Asclepio.
+#### 7.2.3. Anecdotario: el códice más largo, con influencias herméticas.
+### 7.3. CÓDICE VII – EL LIBRO DE LAS REVELACIONES DRAMÁTICAS
+#### 7.3.1. Función: enfrentar la hostilidad del mundo con certeza.
+#### 7.3.2. Textos: Apocalipsis de Pedro (polémica contra ortodoxos), Enseñanzas de Silvano (ética), Tres Pilares (diálogo revelador).
+#### 7.3.3. Anecdotario: el más corto (48 páginas), gran intensidad.
+### 7.4. CÓDICE VIII – EL TRATADO DEL VIAJE DEL ALMA
+#### 7.4.1. Función: preparar al alma para el viaje final.
+#### 7.4.2. Textos: Carta de Pedro a Felipe, Zoostrianos (manual de ascenso con contraseñas).
+#### 7.4.3. Anecdotario: texto técnico, copiado con extremo cuidado.
+
+## 8. CÓDICES IX, X, XI Y XII – EL TESTIMONIO DE LOS ÚLTIMOS
+### 8.1. INTRODUCCIÓN GENERAL
+#### 8.1.1. Libros de frontera: sobrevivir a su propio final, fragmentados.
+### 8.2. CÓDICE IX – EL LIBRO DE LA RESISTENCIA SILENCIOSA
+#### 8.2.1. Función: resistir a la desaparición.
+#### 8.2.2. Textos: Melquisedec (fragmentario), Pensamiento de Norea (clamor), Testimonio de la Verdad (homilía).
+#### 8.2.3. Anecdotario: muy dañado, fragmentación como testimonio.
+### 8.3. CÓDICE X – EL LIBRO DEL VIAJE DEL ALMA
+#### 8.3.1. Función: buscar la verdad a través del conocimiento técnico del alma.
+#### 8.3.2. Texto: Marsanes (13 sellos, Triple-Poderoso).
+#### 8.3.3. Anecdotario: un solo tratado, páginas en blanco.
+### 8.4. CÓDICE XI – EL LIBRO DE LA COMUNIDAD Y EL EXTRANJERO
+#### 8.4.1. Función: navegar la tensión entre el "nosotros" y el "yo".
+#### 8.4.2. Textos: Interpretación del Conocimiento (unidad), Exposición Valentiniana, textos litúrgicos, Alógenes (extranjero), Hipsifrone (retorno).
+#### 8.4.3. Anecdotario: complejo, dos dialectos coptos.
+### 8.5. CÓDICE XII – EL LIBRO DE LOS FRAGMENTOS
+#### 8.5.1. Función: recoger los fragmentos que quedan.
+#### 8.5.2. Textos: Sentencias de Sexto (máximas), Evangelio de la Verdad (fragmentario), fragmentos desconocidos.
+#### 8.5.3. Anecdotario: muy dañado, versiones fragmentarias de textos conocidos.
+### 8.6. SÍNTESIS GLOBAL DE LOS ÚLTIMOS CÓDICES (IX-XII)
+#### 8.6.1. Historia de una tradición que se despide en 7 pasos (resistencia, clamor, viaje solitario, comunidad, extrañeza, retorno, recogida de fragmentos).
+
+## 9. REFLEXIÓN FINAL DE TODA LA BIBLIOTECA
+### 9.1. Los textos de Nag Hammadi nos hablan de la fragilidad de la memoria, del esfuerzo por conservar lo que amamos cuando el tiempo y el olvido nos acechan. Son la historia de cualquier persona que ha tenido que decir adiós a algo que amaba, y que en ese adiós ha encontrado la fuerza para seguir adelante con lo que queda. Son, en definitiva, nuestra propia historia: la de seres frágiles que contienen una chispa eterna, y que, a pesar de todo, no dejan de buscar.
+
+# DOCUMENTO COMPLETO – CON LOS 114 DICHOS Y TEXTOS INTEGRALES
+
+## 1. INTRODUCCIÓN GENERAL
+### 1.1. La Biblioteca de Nag Hammadi es una colección de antiguos manuscritos, en su mayoría de carácter gnóstico, descubierta en 1945 cerca de la ciudad de Nag Hammadi, en el Alto Egipto. Se trata de una de las colecciones de textos antiguos más importantes del siglo XX, comparable en relevancia a los Manuscritos de Qumrán.
+### 1.2. La colección está compuesta por doce códices de papiro encuadernados en piel, más los fragmentos de un decimotercero, que suman alrededor de 1.200 páginas de escritura en copto. Se cree que la mayoría son traducciones de originales en griego.
+### 1.3. Los manuscritos fueron hallados en diciembre de 1945 por unos campesinos encabezados por Muhammad Alí al-Samman, que buscaban fertilizante cerca de una gruta en el macizo montañoso de Jabal al-Tarif.
+### 1.4. Estos textos son cruciales porque revelan el gnosticismo de primera mano, amplían la historia del cristianismo primitivo mostrando su diversidad y son testimonios directos de escritos excluidos del canon bíblico oficial.
+
+## 2. CÓDICE I – CÓDICE JUNG
+### 2.1. PRESENTACIÓN GENERAL
+#### 2.1.1. El Códice I, conocido también como Códice Jung, es mucho más que un simple libro antiguo. Es un objeto que respira la tensión de su propia creación y un testimonio fascinante de cómo las ideas más profundas sobre la existencia humana pueden ser transmitidas a través de un objeto físico, con todas sus imperfecciones y misterios.
+#### 2.1.2. Su historia, desde la forma en que fue manufacturado hasta el viaje que emprendió para llegar a nosotros, está llena de anécdotas que nos permiten sentir la humanidad de quienes lo crearon y custodiaron.
+### 2.2. LOS TEXTOS DEL CÓDICE I: UN VIAJE INTERIOR EN CINCO ACTOS
+#### 2.2.1. El Códice I contiene cinco textos, cuidadosamente seleccionados y ordenados para guiar al lector en un viaje espiritual. Cada texto aborda una faceta distinta de la búsqueda de la verdad y la comprensión del ser.
+##### 2.2.1.1. Texto 1: La Oración del Apóstol Pablo (NHC I,1) – función: puerta de entrada, invocación.
+##### 2.2.1.2. Texto 2: El Apócrifo de Santiago (NHC I,2) – carta secreta, enseñanzas privadas.
+##### 2.2.1.3. Texto 3: El Evangelio de la Verdad (NHC I,3) – corazón del códice, tratado poético sobre gnosis.
+##### 2.2.1.4. Texto 4: El Tratado sobre la Resurrección (NHC I,4) – carta a Regino, la resurrección como realidad presente.
+##### 2.2.1.5. Texto 5: El Tratado Tripartito (NHC I,5) – tratado teológico sistemático, cosmogonía.
+### 2.3. ANECDOTARIO
+#### 2.3.1. Descubrimiento fortuito en diciembre de 1945.
+#### 2.3.2. Viaje del códice: Albert Eid, Jean Doresse, Togo Mina.
+#### 2.3.3. Adquirido por el Instituto Jung en 1947-1948.
+#### 2.3.4. Mano inexperta del copista, evidencias de correcciones.
+### 2.4. LA TENSIÓN: EL SERMÓN DE UN OBJETO IMPERFECTO
+#### 2.4.1. Tensión entre contenido sublime y forma física defectuosa.
+#### 2.4.2. Lo divino en lo humano: paradoja del Pléroma y la materia.
+#### 2.4.3. Conocimiento prohibido, resistencia a la ortodoxia.
+#### 2.4.4. Viaje personal de autodescubrimiento.
+### 2.5. REFLEXIÓN FINAL
+#### 2.5.1. El Códice I como experiencia vivida, no solo leída.
+
+## 3. CÓDICE II – LA ANTOLOGÍA DE LA RESISTENCIA
+### 3.1. INTRODUCCIÓN: EL VIAJE EN SIETE ESTACIONES
+#### 3.1.1. Siete textos ordenados en espiral de liberación.
+### 3.2. APÓCRIFO DE JUAN (NHC II,1) – EL ORIGEN DEL ERROR
+#### 3.2.1. Revela la verdadera naturaleza de la realidad.
+#### 3.2.2. Yaldabaoth, el dios ignorante, crea el mundo material.
+#### 3.2.3. Analogía: despertar a la ilusión del sistema.
+### 3.3. EVANGELIO DE TOMÁS (NHC II,2) – LAS PALABRAS DEL GEMELO
+#### 3.3.1. Buscar la verdad en el interior, no en dogmas.
+#### 3.3.2. 114 dichos (logia) atribuidos a Jesús.
+#### 3.3.3. Analogía: aforismos que invitan a la reflexión personal.
+#### 3.3.4. LOS 114 DICHOS DEL EVANGELIO DE TOMÁS (TEXTO COMPLETO)
+##### 3.3.4.1. Y Tomás ha dicho: Quien encuentra la interpretación de estos dichos, no saboreará la muerte.
+##### 3.3.4.2. Jesús ha dicho: Que quien busca no deje de buscar hasta que encuentre, y cuando encuentre se turbará, y cuando haya sido turbado se maravillará y reinará sobre la totalidad y hallará el reposo.
+##### 3.3.4.3. Jesús ha dicho: Si aquellos que os guían os dijeran, "¡Ved, el Reino está en el Cielo!", entonces las aves del Cielo os precederían. Si os dijeran, "¡Está en el mar!", entonces los peces del mar os precederían. Más bien, el Reino de Dios está adentro de vosotros y está fuera de vosotros. Quienes llegan a conocerse a sí mismos lo hallarán y cuando lleguéis a conoceros a vosotros mismos, sabréis que sois los Hijos del Padre viviente. Pero si no os conocéis a vosotros mismos, sois empobrecidos y sois la pobreza.
+##### 3.3.4.4. Jesús ha dicho: La persona mayor en días no vacilará en preguntar a un infante de siete días con respecto al lugar de la vida y vivirá. Pues muchos que son primeros serán los últimos y los últimos primeros. Y se convertirán en una sola unidad.
+##### 3.3.4.5. Jesús ha dicho: Conoce lo que está enfrente de tu rostro y lo que se esconde de ti se te revelará. Pues no hay nada escondido que no será revelado, y nada enterrado que no será levantado.
+##### 3.3.4.6. Sus discípulos le preguntan, le dicen: ¿Cómo quieres que ayunemos, y cómo oraremos? ¿Y cómo daremos limosna, y cuál dieta mantendremos? Jesús ha dicho: No mintáis, y no practiquéis lo que odiáis porque todo se revela delante del rostro del Cielo. Pues no hay nada escondido que no será revelado, y no hay nada oculto que quedará sin ser descubierto.
+##### 3.3.4.7. Jesús ha dicho: Bendito sea el león que el humano come y el león se convertirá en humano. Y maldito sea el humano a quien el león come y el humano se convertirá en león.
+##### 3.3.4.8. Y él ha dicho: El Reino se asemeja a un pescador sabio que echó su red al mar. La sacó del mar llena de peces. Entre ellos descubrió un pez grande y bueno. Aquel pescador sabio volvió a arrojar todos los peces al mar, escogió sin vacilar el pez grande. Quien tiene oídos para oír, ¡que oiga!
+##### 3.3.4.9. Jesús ha dicho: He aquí que el sembrador salió y tomó un puñado de semillas, esparció. Algunas en verdad cayeron en el camino y vinieron los pájaros, las recogieron. Otras cayeron sobre la roca-madre y no arraigaron abajo en el suelo y no retoñaron espigas hacia el Cielo. Y otras cayeron entre las espinas, las cuales ahogaron las semillas y el gusano se las comió. Y otras cayeron en la tierra buena y produjeron cosecha buena hacia el Cielo, rindió sesenta por medida y ciento veinte por medida.
+##### 3.3.4.10. Jesús ha dicho: He arrojado fuego sobre el mundo y he aquí que lo estoy vigilando hasta que arda en llamas.
+##### 3.3.4.11. Jesús ha dicho: Este Cielo pasará y pasará el que está más arriba. Y los muertos no están vivos y los vivos no morirán. En los días cuando comíais los muertos, los transformasteis a la vida. Cuando entréis en la luz, ¿qué haréis? En el día cuando estabais juntos, os separasteis, mas cuando os hayáis separado, ¿qué haréis?
+##### 3.3.4.12. Los discípulos dicen a Jesús: Sabemos que te separarás de nosotros. ¿Quién será Rabí sobre nosotros? Jesús les ha dicho: En el lugar donde habéis venido, iréis a Jacob el Justo, para el bien de quien llegan a ser el Cielo y la tierra.
+##### 3.3.4.13. Jesús ha dicho a sus discípulos: Comparadme con alguien y decidme a quién me asemejo. Simón Pedro le dice: Te asemejas a un ángel justo. Mateo le dice: Te asemejas a un filósofo del corazón. Tomás le dice: Maestro, mi boca es totalmente incapaz de decir a quien te asemejas. Jesús dice: No soy tu maestro, ya que has bebido, te has embriagado del manantial burbujeante que he repartido al medirlo. Y le lleva consigo, se retira, le dice tres palabras: áhyh ashr áhyh (Soy Quien Soy). Ya, cuando viene Tomás a sus camaradas, le preguntan: ¿Qué te dijo Jesús? Tomás les dice: Si os dijera siquiera una de las palabras que me dijo, cogeríais piedras para lapidarme y fuego saldría de las piedras para quemaros.
+##### 3.3.4.14. Jesús les ha dicho: Si ayunáis, causaréis transgresión a vosotros mismos. Y si oráis, seréis condenados. Y si dais limosna, haréis daño a vuestros espíritus. Y cuando entréis en cualquier país para vagar por las regiones, si os reciben comed lo que os ponen frente a vosotros y curad a los enfermos entre ellos. Pues lo que entra en vuestra boca no os profanará, sino lo que sale de vuestra boca eso es lo que os profanará.
+##### 3.3.4.15. Jesús ha dicho: Cuando veáis a quien no nació de mujer, tendeos sobre vuestros rostros y adoradle, él es vuestro Padre.
+##### 3.3.4.16. Jesús ha dicho: Quizás la gente piense que he venido para lanzar paz sobre la tierra, y no saben que he venido para lanzar conflictos sobre la tierra, a fuego, espada y guerra. Pues habrá cinco en una casa, estarán tres contra dos y dos contra tres, el padre contra el hijo y el hijo contra el padre. Y estarán de pie como solitarios.
+##### 3.3.4.17. Jesús ha dicho: Yo os daré lo que ningún ojo ha visto y ningún oído ha escuchado y ninguna mano ha tocado y que no ha surgido en la mente humana.
+##### 3.3.4.18. Los discípulos dicen a Jesús: Dinos cómo será nuestro fin. Jesús ha dicho: ¿Así habéis descubierto el origen, que ahora preguntáis referente al fin? Pues en el lugar donde está el origen, allí estará el fin. Bendito sea quien estará de pie en el origen y conocerá el fin y no saboreará la muerte.
+##### 3.3.4.19. Jesús ha dicho: Bendito sea quien existía antes de que entrara en el ser. Si os hacéis mis discípulos y atendéis mis dichos, estas piedras os servirán. Pues tenéis cinco árboles en el paraíso, los cuales no se mueven en el verano ni caen sus hojas en el invierno quien los conoce no saboreará la muerte.
+##### 3.3.4.20. Los discípulos dicen a Jesús: Dinos a qué se asemeja El Reino de los Cielos. El les ha dicho: Se asemeja a una semilla de mostaza, la más pequeña de todas las semillas, no obstante, cuando cae en la tierra fértil, produce una planta grande y se hace albergue para los pájaros del Cielo.
+##### 3.3.4.21. Mariam ha dicho a Jesús: ¿A quiénes se asemejan tus discípulos? El ha dicho: Se asemejan a niños que residen en un campo que no es suyo. Cuando vengan los dueños del campo, dirán: ¡Devolvednos nuestro campo! Se quitan su ropa frente a ellos para cedérselo y para devolverles su campo. Por eso yo digo, si el dueño de la casa se entera de que viene el ladrón, estará sobre aviso antes de que llegue y no le permitirá penetrar en la casa de su dominio para quitarle sus pertenencias. En cuanto a vosotros, cuidaos del sistema, ceñid vuestros lomos con gran fortaleza para que no encuentren los bandidos una manera de alcanzaros, pues hallarán la ventaja que anticipasteis. ¡Que haya entre vosotros una persona con comprensión! …cuando maduró la cosecha, vino rápido con su hoz en la mano, la recogió. Quien tiene oídos para oír, ¡que oiga!
+##### 3.3.4.22. Jesús ve a infantes que están mamando. Dice a sus discípulos: Estos infantes que maman se asemejan a los que entran en el Reino. Le dicen: ¿Así al convertirnos en infantes entraremos en el Reino? Jesús les ha dicho: Cuando hagáis de los dos uno, y hagáis el interior como el exterior y el exterior como el interior y lo de arriba como lo de abajo, y cuando establezcáis el varón con la hembra como una sola unidad de tal modo que el hombre no sea masculino ni la mujer femenina, cuando establezcáis un ojo en el lugar de un ojo y una mano en el lugar de una mano y un pie en el lugar de un pie y una imagen en el lugar de una imagen, entonces entraréis en el Reino.
+##### 3.3.4.23. Jesús ha dicho: Yo os escogeré, uno entre mil y dos entre diez mil y estarán de pie como una sola unidad.
+##### 3.3.4.24. Sus discípulos dicen: Explícanos tu lugar, porque es necesario que lo busquemos. El les ha dicho: Quien tiene oídos, ¡que oiga! Dentro de una persona de luz hay luz, y él ilumina el mundo entero. Cuando no brilla, hay oscuridad.
+##### 3.3.4.25. Jesús ha dicho: Ama a tu hermano como a tu alma, protégele como a la pupila de tu ojo.
+##### 3.3.4.26. Jesús ha dicho: Ves la mota que está en el ojo de tu hermano, mas no ves la viga que está en tu propio ojo. Cuando saques la viga de tu propio ojo, entonces verás claramente para quitar la mota del ojo de tu hermano.
+##### 3.3.4.27. Jesús ha dicho: A menos que ayunéis del sistema, no encontraréis el Reino de Dios. A menos que guardéis la semana entera como sábado, no veréis al Padre.
+##### 3.3.4.28. Jesús ha dicho: Me puse de pie en medio del mundo y encarnado me aparecía a ellos. Los encontré a todos ebrios, no encontré a ninguno sediento. Y mi alma se apenaba por los hijos de los hombres, porque están ciegos en sus corazones y no ven que vacíos han entrado en el mundo y vacíos están destinados a salir del mundo de nuevo. Mas ahora están ebrios, cuando hayan sacudido su vino, entonces repensarán.
+##### 3.3.4.29. Jesús ha dicho: Si la carne ha llegado a ser por causa espiritual, es una maravilla, mas si espíritu por causa corporal, sería una maravilla maravillosa. No obstante me maravillo en esto que esta gran riqueza ha morado en esta pobreza.
+##### 3.3.4.30. Jesús ha dicho: Donde hay tres dioses, carecen de Dios. Donde hay solo uno, digo que yo estoy con él. Levantad la piedra y allí me encontraréis, partid la madera y allí estoy.
+##### 3.3.4.31. Jesús ha dicho: Ningún oráculo se acepta en su propia aldea, ningún médico cura a aquellos que le conocen.
+##### 3.3.4.32. Jesús ha dicho: Una ciudad que se construye encima de una montaña alta y fortificada, no puede caer ni quedar escondida.
+##### 3.3.4.33. Jesús ha dicho: Lo que escucharás en tu oído, proclámalo desde tus techos a otros oídos. Pues nadie enciende una lámpara para ponerla debajo de un cesto ni la pone en un lugar escondido, sino que se coloca sobre el candelero para que todos los que entran y salen vean su resplandor.
+##### 3.3.4.34. Jesús ha dicho: Si un ciego guía a un ciego, caen juntos en un hoyo.
+##### 3.3.4.35. Jesús ha dicho: Nadie puede entrar en la casa del poderoso para conquistarla con fuerza, a menos que le ate sus manos, entonces saqueará su casa.
+##### 3.3.4.36. Jesús ha dicho: No estéis ansiosos en la mañana sobre la noche ni en la noche sobre la mañana, ni por vuestro alimento que comeréis ni por vuestra ropa que llevaréis. Sois bien superiores a las flores de viento, que ni peinan lana ni hilan. Al tener una vestidura, ¿qué os falta? ¿O quién puede aumentar vuestra estatura? El mismo os dará vuestra vestidura.
+##### 3.3.4.37. Sus discípulos dicen: ¿Cuándo te nos revelarás y cuándo te percibiremos? Jesús dice: Cuando os quitéis vuestros vestidos sin avergonzaos y toméis vuestra ropa y la pongáis bajo vuestros pies para pisar sobre ella, como hacen los niños, entonces miraréis al Hijo del Viviente y no temeréis.
+##### 3.3.4.38. Jesús ha dicho: Muchas veces habéis anhelado oír estos dichos que os proclamo, y no tenéis otro de quien oírlos. Habrá días en que me buscaréis, pero no me encontraréis.
+##### 3.3.4.39. Jesús ha dicho: Los clérigos y los teólogos han recibido las llaves del conocimiento, pero las han escondido. No entraron ellos, ni permitían entrar a los que sí deseaban. En cuanto a vosotros, haceos astutos como serpientes y puros como palomas.
+##### 3.3.4.40. Jesús ha dicho: Ha sido plantada una enredadera sin el Padre, y puesto que no es vigorosa será desarraigada y destruida.
+##### 3.3.4.41. Jesús ha dicho: Quien tiene en su mano, a él se dará más. Y quien no tiene, se le quitará aún lo poco que tiene.
+##### 3.3.4.42. Jesús ha dicho: Haceos transeúntes.
+##### 3.3.4.43. Sus discípulos le dicen: ¿quién eres?, por cuanto nos dices estas cosas. Jesús les dice: De lo que os digo no conocéis quien soy, sino os habéis hecho como los judíos, pues aman el árbol mas odian su fruto, y aman el fruto mas odian el árbol.
+##### 3.3.4.44. Jesús ha dicho: Quien maldice al Padre, se le perdonará. Y quien maldice al Hijo, se le perdonará. Pero quien maldice a la Espíritu Santa, no se le perdonará, ni en la tierra ni en el Cielo.
+##### 3.3.4.45. Jesús ha dicho: No se cosechan uvas de los espinos ni se recogen higos de las zarzas, pues no dan fruto. Una persona buena saca lo bueno de su tesoro. Una persona perversa saca la maldad de su tesoro malo que está en su corazón y habla opresivamente, pues de la abundancia del corazón saca la maldad.
+##### 3.3.4.46. Jesús ha dicho: Desde Adán hasta Juan Bautista, entre los nacidos de mujeres no hay ninguno más exaltado que Juan Bautista, tanto que sus ojos no se romperán. No obstante, he dicho que quienquiera entre vosotros que se convierta como niño, conocerá el Reino y será más exaltado que Juan.
+##### 3.3.4.47. Jesús ha dicho: Una persona no puede montar dos caballos ni tensar dos arcos, y un esclavo no puede servir a dos amos, de otra manera honrará a uno y ofenderá al otro. Nadie bebe vino añejo e inmediatamente quiere beber vino nuevo. Y no se pone vino nuevo en odres viejos, para que no se revienten. Y no se pone vino añejo en odres nuevos, para que no se vuelva ácido. No se cose remiendo viejo en ropa nueva, porque vendría un rasgón.
+##### 3.3.4.48. Jesús ha dicho: Si dos hacen la paz entre sí dentro de esta misma casa, dirán a la montaña, "¡Muévete!" y se moverá.
+##### 3.3.4.49. Jesús ha dicho: Benditos sean los solitarios y escogidos porque encontraréis el Reino. Habéis procedido de él, y a él volveréis.
+##### 3.3.4.50. Jesús ha dicho: Si os dicen "¿De donde venís?", decidles "Hemos venido de la luz, el lugar donde la luz se ha originado por sí misma, él se puso de pie y se reveló en las imágenes de ellos." Si os dicen "¿Quiénes sois?", decid "Somos los Hijos de El y somos los escogidos del Padre viviente." Si os preguntan "¿Cuál es el signo en vosotros de vuestro Padre?", decidles "Es movimiento con reposo."
+##### 3.3.4.51. Sus discípulos le dicen: ¿Cuándo sucederá el reposo de los muertos, y cuándo vendrá el mundo nuevo? El les dice: Lo que buscáis ya ha llegado, pero no lo conocéis.
+##### 3.3.4.52. Sus discípulos le dicen: Veinticuatro profetas proclamaron en Israel, y todos hablaban dentro de ti. El les dice: Habéis ignorado al viviente que está enfrente de vuestro rostro y habéis hablado de los muertos.
+##### 3.3.4.53. Sus discípulos le dicen: ¿Es provechosa la circuncisión, o no? El les ha dicho: Si fuera provechosa, su padre los engendraría circuncidados de su madre. Sino que la verdadera circuncisión espiritual se ha hecho totalmente provechosa.
+##### 3.3.4.54. Jesús ha dicho: Benditos sean los pobres, pues vuestro es el Reino de los Cielos.
+##### 3.3.4.55. Jesús ha dicho: Quien no odia a su padre y a su madre, no podrá hacerse mi discípulo. Y quien no odia a sus hermanos y a sus hermanas y no levanta su cruz a mi manera, no se hará digno de mí.
+##### 3.3.4.56. Jesús ha dicho: Quien ha conocido el sistema, ha encontrado un cadáver y quien ha encontrado un cadáver, de él no es digno el sistema.
+##### 3.3.4.57. Jesús ha dicho: El Reino del Padre se asemeja a una persona que tiene semilla buena. Su enemigo vino de noche, sembró una maleza entre la semilla buena. El hombre no les permitió arrancar la maleza, sino les dice: Para que no salgáis diciendo, "Vamos a arrancar la maleza", y arranquéis el trigo con ella. Pues en el día de la cosecha aparecerá la maleza, la arrancan y la queman.
+##### 3.3.4.58. Jesús ha dicho: Bendita sea la persona que ha sufrido porque ha encontrado la vida.
+##### 3.3.4.59. Jesús ha dicho: Mirad al viviente mientras viváis, para que no muráis y tratéis de mirarlo sin poder ver.
+##### 3.3.4.60. Ven a un samaritano llevando un cordero, entrando en Judea. Jesús les dice: ¿Por qué lleva consigo el cordero? Le dicen: Para matarlo y comerlo. El les dice: Mientras está vivo no lo comerá, sino solamente después que lo mate y se haya convertido en cadáver. Dicen: De otra manera no podrá hacerlo. El les dice: Vosotros mismos, buscad un lugar para vosotros en el reposo, para que no os convirtáis en cadáveres y seáis comidos.
+##### 3.3.4.61. Jesús ha dicho: Dos descansarán en una cama, el uno morirá, el otro vivirá. Salomé dice: ¿Quién eres tú, hombre? Como mandado por alguien, te tendiste en mi cama y comiste de mi mesa. Jesús le ha dicho: Soy quien viene de la igualdad. A mí se me han dado de las cosas de mi Padre. Salomé dice: Soy tu discípula. Jesús le dice: Por eso yo digo que cuando alguien iguale se llenará de luz, pero cuando divida se llenará de oscuridad.
+##### 3.3.4.62. Jesús ha dicho: Yo comunico mis misterios a quienes son dignos de mis misterios. No dejes que tu mano izquierda sepa lo que hace tu derecha.
+##### 3.3.4.63. Jesús ha dicho: Había una persona rica que tenía mucho dinero, y dijo: Voy a utilizar mi dinero para sembrar y cosechar y resembrar, para llenar mis graneros con fruto para que nada me falte. Así pensaba en su corazón y aquella misma noche murió. Quien tiene oídos, ¡que oiga!
+##### 3.3.4.64. Jesús ha dicho: Una persona tenía huéspedes. Y cuando había preparado el banquete, envió a su esclavo para convidar a los huéspedes. Fue al primero, le dice: Te convida mi amo. Respondió: Tengo unos negocios con unos mercaderes, vienen a mí por la tarde, iré para colocar mis órdenes con ellos, ruego ser excusado del banquete. Fue a otro, le dice: Mi amo te ha convidado. Le respondió: He comprado una casa y me exigen por un día, no tendré tiempo libre. Vino a otro, le dice: Mi amo te convida. Le respondió: Mi compañero va a casarse y tengo que preparar un festín, no podré venir, ruego ser excusado del banquete. Fue a otro, le dice: Mi amo te convida. Le respondió: He comprado una villa, voy a cobrar el alquiler, no podré venir, ruego ser excusado. Vino el esclavo, dijo a su amo: Los que usted ha convidado al banquete se han excusado a sí mismos. Dijo el amo a su esclavo: Sal a los caminos, trae a quienesquiera que encuentres, para que cenen. Y él ha dicho: Comerciantes y mercaderes no entrarán en los lugares de mi Padre.
+##### 3.3.4.65. El ha dicho: Una persona bondadosa tenía una viña. La arrendó a inquilinos para que la cultivaran y recibiría su fruto. Mandó a su esclavo para que los inquilinos le dieran el fruto de la viña. Agarraron a su esclavo, lo golpearon, un poco más y lo habrían matado. El esclavo fue, se lo dijo a su amo. Contestó su amo, "Quizás no le reconocían." Mandó a otro esclavo, los inquilinos lo golpearon también. Entonces el amo mandó a su hijo. Dijo, "Tal vez respetarán a mi hijo." Ya que aquellos inquilinos sabían que era el heredero de la viña, lo agarraron, lo mataron. Quien tiene oídos, ¡que oiga!
+##### 3.3.4.66. Jesús ha dicho: Mostradme la piedra que han rechazado los constructores es la piedra angular.
+##### 3.3.4.67. Jesús ha dicho: Quien conoce todo pero carece de conocerse a sí mismo, carece de todo.
+##### 3.3.4.68. Jesús ha dicho: Benditos seáis cuando sois odiados y perseguidos y no encontráis sitio allá donde habéis sido perseguidos.
+##### 3.3.4.69. Jesús ha dicho: Benditos sean los que han sido perseguidos en su corazón, estos son los que han conocido al Padre en verdad. Benditos sean los hambrientos, pues el estómago de quien desea se llenará.
+##### 3.3.4.70. Jesús ha dicho: Cuando saquéis lo que hay dentro de vosotros, esto que tenéis os salvará. Si no tenéis eso dentro de vosotros, esto que no tenéis dentro de vosotros os matará.
+##### 3.3.4.71. Jesús ha dicho: Yo destruiré esta casa y nadie será capaz de reconstruirla.
+##### 3.3.4.72. Alguien le dice: Diles a mis hermanos que repartan conmigo las posesiones de mi padre. El le dice: Oh hombre, ¿quién me hizo repartidor? Se volvió a sus discípulos, les dice: No soy repartidor, ¿soy?
+##### 3.3.4.73. Jesús ha dicho: La cosecha en verdad es abundante, pero los obreros son pocos. Pues implorad al Amo que mande obreros a la cosecha.
+##### 3.3.4.74. El ha dicho: Amo, ¡hay muchos alrededor del embalse, pero ninguno dentro del embalse!
+##### 3.3.4.75. Jesús ha dicho: Hay muchos que están de pie a la puerta, pero los solitarios son los que entrarán en la alcoba nupcial.
+##### 3.3.4.76. Jesús ha dicho: El Reino del Padre se asemeja a un mercader poseedor de una fortuna, quien encontró una perla. Aquel mercader era listo, vendió la fortuna, compró para sí mismo la perla única. Vosotros mismos, buscad el tesoro de su rostro, que no perece, que perdura, el lugar donde ni la polilla se acerca para devorar ni el gusano destruye.
+##### 3.3.4.77. Jesús ha dicho: Soy la luz quien está sobre todos, Soy el todo. Todo salió de mí, y todo vuelve a mí. Partid la madera, allí estoy. Levantad la piedra y allí me encontraréis.
+##### 3.3.4.78. Jesús ha dicho: ¿Qué salisteis a ver en lo silvestre, una caña sacudida por el viento y a una persona vestida con ropa felpada? He aquí, vuestros gobernantes y vuestros dignatarios son los que se visten en ropa felpada, y ellos no podrán conocer la verdad.
+##### 3.3.4.79. Una mujer de la multitud le dice: ¡Bendita sea la matriz que te parió, y benditos los senos que te amamantaron! El le dice: Benditos sean quienes han oído la significación del Padre y la han cumplido en verdad. Pues habrá días cuando diréis: ¡Bendita sea la matriz que no ha engendrado, y benditos los senos que no han amamantado!
+##### 3.3.4.80. Jesús ha dicho: Quien ha conocido el sistema, ha encontrado el cuerpo y quien ha encontrado el cuerpo, de él no es digno el sistema.
+##### 3.3.4.81. Jesús ha dicho: Quien se enriquece, que reine. Y quien tiene poder, que renuncie.
+##### 3.3.4.82. Jesús ha dicho: Quien está cerca de mí está cerca del fuego, y quien está lejos de mí está lejos del Reino.
+##### 3.3.4.83. Jesús ha dicho: Las imágenes se manifiestan a la humanidad y la luz que está dentro de ellas se esconde. El se revelará a sí mismo en la imagen de la luz del Padre, pues su imagen se esconde por su luz.
+##### 3.3.4.84. Jesús ha dicho: Cuando véis vuestro reflejo, os alegráis. Pues cuando percibáis vuestras imágenes que entran en la existencia frente a vosotros, las cuales ni mueren ni disfrazan ¿hasta qué punto dependerán de vosotros?
+##### 3.3.4.85. Jesús ha dicho: Adán entró en la existencia por un gran poder y por medio de una gran riqueza, pero sin embargo no se hizo digno de vosotros. Pues si hubiera sido digno, no habría saboreado la muerte.
+##### 3.3.4.86. Jesús ha dicho: Las zorras tienen sus guaridas y los pájaros tienen sus nidos, pero el hijo de la humanidad no tiene ningún lugar para poner su cabeza y descansar.
+##### 3.3.4.87. Jesús ha dicho: Maldito sea el cuerpo que depende de otro cuerpo, y maldita sea el alma que depende de estar juntos aquellos.
+##### 3.3.4.88. Jesús ha dicho: Los ángeles y los oráculos vendrán a vosotros y os regalarán lo vuestro. Y vosotros mismos, dadles lo que tenéis en vuestras manos y decid entre vosotros: ¿En qué día vendrán para recibir lo suyo?
+##### 3.3.4.89. Jesús ha dicho: ¿Por qué laváis el exterior del cáliz? ¿No notáis que quien crea el interior, también es quien crea el exterior?
+##### 3.3.4.90. Jesús ha dicho: Venid a mí, pues mi yugo es natural y mi dominio es manso y encontraréis reposo para vosotros mismos.
+##### 3.3.4.91. Le dicen: Dinos quien eres tú, para que podamos confiar en ti. El les dice: Escudriñáis la faz del Cielo y de la tierra mas no habéis conocido a quien está frente a vuestro rostro, y no sabéis preguntarle en este momento.
+##### 3.3.4.92. Jesús ha dicho: Buscad y encontraréis. Mas esas cosas que me preguntabais en aquellos días, no os las dije entonces. Ahora quiero comunicarlas, pero no preguntáis de ellas.
+##### 3.3.4.93. Jesús ha dicho: No deis lo sagrado a los perros, para que no lo echen en el montón de estiércol. No arrojéis las perlas a los cerdos, para que no lo hagan...
+##### 3.3.4.94. Jesús ha dicho: Quien busca encontrará, y a quien toca se le abrirá.
+##### 3.3.4.95. Jesús ha dicho: Si tenéis monedas de cobre, no las prestéis a interés, sino dadlas a ellos de quienes no recibiréis reembolso.
+##### 3.3.4.96. Jesús ha dicho: El Reino del Padre se asemeja a una mujer que ha tomado un poco de levadura y la ha escondido en la masa, produjo panes grandes de ella. Quien tiene oídos, ¡que oiga!
+##### 3.3.4.97. Jesús ha dicho: El Reino del Padre se asemeja a una mujer que llevaba una jarra llena de grano. Mientras estaba andando por un camino lejano, se rompió la asa de la jarra, derramó el grano detrás de ella en el camino. No lo sabía, no había notado ningún accidente. Cuando llegó a su casa, puso la jarra en el suelo, la descubrió vacía.
+##### 3.3.4.98. Jesús ha dicho: El Reino del Padre se asemeja a una persona que deseaba asesinar a un hombre prominente. Desenvainó su espada en su casa, la clavó en la pared para averiguar si su mano prevalecería. Luego asesinó al hombre prominente.
+##### 3.3.4.99. Le dicen sus discípulos: Tus hermanos y tu madre están de pie afuera. El les dice: Quienes están aquí, que cumplen los deseos de mi Padre, estos son mis hermanos y mi Madre. Ellos son los que entrarán en el Reino de mi Padre.
+##### 3.3.4.100. Le muestran a Jesús una moneda de oro y le dicen: Los agentes de César nos exigen tributos. El les dice: Dad a César lo de César, dad a Dios lo de Dios, y dadme a mí lo mío.
+##### 3.3.4.101. Jesús ha dicho: Quien no odia a su padre y a su madre a mi manera, no podrá hacerse discípulo mío. Y quien no ama a su Padre y a su Madre a mi manera, no podrá hacerse discípulo mío. Pues mi madre me parió, mas mi Madre verdadera me dio la vida.
+##### 3.3.4.102. Jesús ha dicho: ¡Ay de los clérigos! pues se asemejan a un perro dormido en el pesebre de los bueyes. Ya que ni come ni deja que coman los bueyes.
+##### 3.3.4.103. Jesús ha dicho: Bendita sea la persona que sabe por cuál parte invaden los bandidos, porque se levantará y recogerá sus pertenencias y ceñirá sus lomos antes de que entren.
+##### 3.3.4.104. Le dicen: ¡Ven, oremos y ayunemos hoy! Jesús ha dicho: ¿Pues cuál es la transgresión que he cometido yo, y en qué he sido vencido? Pero cuando salga el novio de la alcoba nupcial, ¡entonces que ayunen y oren!
+##### 3.3.4.105. Jesús ha dicho: Quien reconoce a padre y madre, será llamado hijo de ramera.
+##### 3.3.4.106. Jesús ha dicho: Cuando hagáis de los dos uno, os convertiréis en hijos de la humanidad y cuando digáis a la montaña, "¡Muévete!", se moverá.
+##### 3.3.4.107. Jesús ha dicho: El Reino se asemeja a un pastor que tiene 100 ovejas. Se extravió una de ellas, que era la más grande. El dejó las 99, buscó a la una hasta que la encontró. Tras haberse cansado, dijo a esa oveja, "¡Te quiero más que a las 99!"
+##### 3.3.4.108. Jesús ha dicho: Quien bebe de mi boca, se hará semejante a mí. Yo mismo me convertiré en él, y los secretos se le revelarán.
+##### 3.3.4.109. Jesús ha dicho: El Reino se asemeja a una persona que tiene un tesoro escondido en su campo sin saberlo. Y después de morir, lo legó a su hijo. El hijo no lo sabía, aceptó aquel campo, lo vendió. Y vino quien lo compró, aró, descubrió el tesoro. Empezó a prestar dinero a interés a quienes quería.
+##### 3.3.4.110. Jesús ha dicho: Quien ha encontrado el sistema y se ha enriquecido, que renuncie al sistema.
+##### 3.3.4.111. Jesús ha dicho: El Cielo y la tierra se enrollarán en vuestra presencia. Y quien vive de adentro del viviente, no verá la muerte ni el miedo pues Jesús dice: Quien se encuentra a sí mismo, de él no es digno el sistema.
+##### 3.3.4.112. Jesús ha dicho: ¡Ay de la carne que depende del alma, ay del alma que depende de la carne!
+##### 3.3.4.113. Sus discípulos le dicen: ¿Cuándo vendrá el Reino? Jesús dice: No vendrá por expectativa. No dirán, "¡Mirad aquí!" o "¡Mirad allá!". Sino que el Reino del Padre se extiende sobre la tierra y los humanos no lo ven.
+##### 3.3.4.114. Simón Pedro les dice: Que Mariam salga de entre nosotros, pues las hembras no son dignas de la vida. Jesús dice: He aquí que le inspiraré a ella para que se convierta en varón, para que ella misma se haga una espíritu viviente semejante a vosotros varones. Pues cada hembra que se convierta en varón entrará en el Reino de los Cielos.
+
+### 3.4. EVANGELIO DE FELIPE (NHC II,3) – EL SACRAMENTO DEL CONOCIMIENTO
+#### 3.4.1. Función: comprender que lo sagrado está en la unión.
+#### 3.4.2. Contenido: tratado sobre sacramentos, "La verdad no vino al mundo desnuda, sino en tipos e imágenes".
+#### 3.4.3. Analogía: rituales como vehículos transformadores.
+### 3.5. HIPÓSTASIS DE LOS ARCONTES (NHC II,4) – LA REALIDAD DE LOS OPRESORES
+#### 3.5.1. Función: identificar al enemigo: ignorancia y poder.
+#### 3.5.2. Relectura del Génesis, arcontes gobernantes del mundo material.
+#### 3.5.3. Analogía: reconocer fuerzas que se benefician de la confusión.
+### 3.6. SOBRE EL ORIGEN DEL MUNDO (NHC II,5) – LA COSMOVISIÓN TOTAL
+#### 3.6.1. Función: entender el mapa del cosmos para encontrar tu lugar.
+#### 3.6.2. Texto enciclopédico sobre creación, Eros y Psique.
+#### 3.6.3. Analogía: no eres un accidente, eres una chispa divina.
+### 3.7. EXÉGESIS DEL ALMA (NHC II,6) – LA CAÍDA Y EL REGRESO
+#### 3.7.1. Función: vivir la historia del alma como amor y pérdida.
+#### 3.7.2. Historia del alma como mujer caída y prostituida, clamor y rescate.
+#### 3.7.3. Analogía: nuestra propia historia de búsqueda y rescate.
+### 3.8. LIBRO DE TOMÁS EL CONTENDIENTE (NHC II,7) – LA LLAMADA FINAL
+#### 3.8.1. Función: confrontación definitiva: conocerte a ti mismo.
+#### 3.8.2. Diálogo entre Jesús y su gemelo, exhortación al autoexamen.
+#### 3.8.3. Analogía: enfrentarse al espejo interior.
+### 3.9. ANECDOTARIO DEL CÓDICE II
+#### 3.9.1. Hallazgo y pérdida, venta en El Cairo.
+#### 3.9.2. Rescate académico por Gilles Quispel.
+#### 3.9.3. Lenguaje mezclado (dialectos copto).
+### 3.10. SÍNTESIS DEL CÓDICE II
+#### 3.10.1. La historia de nuestra liberación en 7 pasos (Apócrifo de Juan → Evangelio de Tomás → Felipe → Arcontes → Origen del Mundo → Exégesis → Tomás el Contendiente).
+
+## 4. CÓDICE III – LA SINFONÍA INACABADA
+### 4.1. INTRODUCCIÓN
+#### 4.1.1. La fragmentación como mensaje.
+### 4.2. LOS CINCO TRATADOS
+#### 4.2.1. Apócrifo de Juan (versión breve)
+#### 4.2.2. Evangelio de los Egipcios
+#### 4.2.3. Epístola de Eugnostos
+#### 4.2.4. Sabiduría de Jesucristo
+#### 4.2.5. Diálogo del Salvador
+### 4.3. ANECDOTARIO
+#### 4.3.1. Regalo al sacerdote, viaje a El Cairo, libro mutilado.
+### 4.4. SÍNTESIS DEL CÓDICE III
+#### 4.4.1. Historia de nuestra condición fragmentada en 5 pasos.
+
+## 5. CÓDICE IV – EL DÍPTICO DEL ORIGEN Y EL DESTINO
+### 5.1. INTRODUCCIÓN
+#### 5.1.1. Aparente parquedad, pero esencial.
+### 5.2. LOS DOS TRATADOS
+#### 5.2.1. Apócrifo de Juan (versión larga)
+#### 5.2.2. Evangelio de los Egipcios
+### 5.3. LA DANZA DE LAS VERSIONES
+#### 5.3.1. Eco de Juan, himno compartido, mano del copista.
+### 5.4. ANECDOTARIO
+#### 5.4.1. Descubrimiento violento, viaje a El Cairo, códice frágil.
+### 5.5. SÍNTESIS DEL CÓDICE IV
+#### 5.5.1. Historia de nuestra dualidad en 2 pasos.
+
+## 6. CÓDICE V – EL CICLO DE REVELACIONES Y DESPEDIDAS
+### 6.1. INTRODUCCIÓN
+#### 6.1.1. Preparación para la muerte como culminación.
+### 6.2. LOS CINCO TRATADOS
+#### 6.2.1. Eugnostos el Bienaventurado (Dios inefable)
+#### 6.2.2. Apocalipsis de Pablo (ascenso del alma)
+#### 6.2.3. Primer Apocalipsis de Santiago (preparación para el martirio)
+#### 6.2.4. Segundo Apocalipsis de Santiago (descripción del martirio)
+#### 6.2.5. Apocalipsis de Adán (revelación a Set)
+### 6.3. ANECDOTARIO
+#### 6.3.1. Hallazgo y olvido, códice mutilado, orden deliberado.
+### 6.4. SÍNTESIS DEL CÓDICE V
+#### 6.4.1. Preparación para el final en 5 pasos.
+
+## 7. CÓDICE VI, VII Y VIII – LA TRILOGÍA DE LA DIVERSIDAD
+### 7.1. INTRODUCCIÓN GENERAL
+#### 7.1.1. Los códices más eclécticos.
+### 7.2. CÓDICE VI – EL GABINETE DE CURIOSIDADES ESPIRITUALES
+#### 7.2.1. Función: mostrar que la verdad tiene muchas máscaras.
+#### 7.2.2. Textos: Hechos de Pedro, El Trueno, Enseñanza Autoritativa, Concepto del Gran Poder, República de Platón, Discurso sobre la Ogdóada, Oración de Acción de Gracias, Asclepio.
+#### 7.2.3. Anecdotario: el más largo, influencias herméticas.
+### 7.3. CÓDICE VII – EL LIBRO DE LAS REVELACIONES DRAMÁTICAS
+#### 7.3.1. Función: enfrentar la hostilidad con certeza.
+#### 7.3.2. Textos: Apocalipsis de Pedro, Enseñanzas de Silvano, Tres Pilares.
+#### 7.3.3. Anecdotario: el más corto, gran intensidad.
+### 7.4. CÓDICE VIII – EL TRATADO DEL VIAJE DEL ALMA
+#### 7.4.1. Función: preparar al alma para el viaje final.
+#### 7.4.2. Textos: Carta de Pedro a Felipe, Zoostrianos.
+#### 7.4.3. Anecdotario: texto técnico, copiado con extremo cuidado.
+
+## 8. CÓDICES IX, X, XI Y XII – EL TESTIMONIO DE LOS ÚLTIMOS
+### 8.1. INTRODUCCIÓN GENERAL
+#### 8.1.1. Libros de frontera, fragmentados.
+### 8.2. CÓDICE IX – EL LIBRO DE LA RESISTENCIA SILENCIOSA
+#### 8.2.1. Función: resistir a la desaparición.
+#### 8.2.2. Textos: Melquisedec, Pensamiento de Norea, Testimonio de la Verdad.
+#### 8.2.3. Anecdotario: muy dañado.
+### 8.3. CÓDICE X – EL LIBRO DEL VIAJE DEL ALMA
+#### 8.3.1. Función: buscar la verdad a través del conocimiento técnico.
+#### 8.3.2. Texto: Marsanes.
+#### 8.3.3. Anecdotario: un solo tratado, páginas en blanco.
+### 8.4. CÓDICE XI – EL LIBRO DE LA COMUNIDAD Y EL EXTRANJERO
+#### 8.4.1. Función: navegar la tensión entre el "nosotros" y el "yo".
+#### 8.4.2. Textos: Interpretación del Conocimiento, Exposición Valentiniana, textos litúrgicos, Alógenes, Hipsifrone.
+#### 8.4.3. Anecdotario: complejo, dos dialectos.
+### 8.5. CÓDICE XII – EL LIBRO DE LOS FRAGMENTOS
+#### 8.5.1. Función: recoger los fragmentos que quedan.
+#### 8.5.2. Textos: Sentencias de Sexto, Evangelio de la Verdad (fragmentario), fragmentos desconocidos.
+#### 8.5.3. Anecdotario: muy dañado.
+### 8.6. SÍNTESIS GLOBAL DE LOS ÚLTIMOS CÓDICES (IX-XII)
+#### 8.6.1. Historia de una tradición que se despide en 7 pasos.
+
+## 9. REFLEXIÓN FINAL DE TODA LA BIBLIOTECA
+### 9.1. Los textos de Nag Hammadi nos hablan de la fragilidad de la memoria, del esfuerzo por conservar lo que amamos cuando el tiempo y el olvido nos acechan. Son la historia de cualquier persona que ha tenido que decir adiós a algo que amaba, y que en ese adiós ha encontrado la fuerza para seguir adelante con lo que queda. Son, en definitiva, nuestra propia historia: la de seres frágiles que contienen una chispa eterna, y que, a pesar de todo, no dejan de buscar.
+
+# CÓDICE XIII – LA JOYA OCULTADA
+
+## 1. NATURALEZA Y CONTEXTO GENERAL
+### 1.1. El Códice XIII es, en realidad, más una reliquia fragmentada que un libro completo.
+#### 1.1.1. No es un códice independiente, sino un pequeño cuadernillo de ocho hojas.
+#### 1.1.2. Fue descubierto guardado dentro de la cubierta del Códice VI.
+### 1.2. Contenido del códice
+#### 1.2.1. Se divide en dos textos:
+##### 1.2.1.1. La Protennoia Trimorfa (NHC XIII,1) – texto principal y único en el mundo.
+##### 1.2.1.2. Sobre el Origen del Mundo (NHC XIII,2) – fragmento de solo diez líneas.
+
+## 2. TEXTO 1: LA PROTENNOIA TRIMORFA (NHC XIII,1)
+### 2.1. Significado del nombre
+#### 2.1.1. "Protennoia" se traduce como "Primer Pensamiento".
+#### 2.1.2. "Trimorfa" significa "de tres formas".
+#### 2.1.3. Es un texto que se presenta como la revelación de la divinidad femenina suprema.
+### 2.2. El narrador: Barbelo
+#### 2.2.1. El texto está narrado en primera persona por Barbelo.
+##### 2.2.1.1. Barbelo es la emanación divina y el "Primer Pensamiento" de Dios.
+##### 2.2.1.2. Se presenta como la fuente de la vida, el conocimiento y el origen de todo.
+### 2.3. Estructura: tres descensos
+#### 2.3.1. El texto se divide en tres partes, cada una correspondiente a una manifestación de Barbelo.
+##### 2.3.1.1. Primer descenso: "Yo soy la Protennoia..." – Pensamiento.
+##### 2.3.1.2. Segundo descenso: "Yo soy la Voz..." – Voz.
+##### 2.3.1.3. Tercer descenso: "Yo soy el Logos..." – Palabra/Verbo.
+#### 2.3.2. En cada descenso, la voz divina se revela a través de una aretalogía.
+### 2.4. Contenido y misión de Barbelo
+#### 2.4.1. Barbelo describe cómo desciende a través de los reinos celestiales.
+#### 2.4.2. Su misión es iluminar a los atrapados en la oscuridad.
+#### 2.4.3. Busca liberarlos de los arcontes.
+#### 2.4.4. A través de su voz, otorga gnosis para la salvación.
+#### 2.4.5. El texto tiene un fuerte paralelismo con el prólogo del Evangelio de Juan.
+### 2.5. La naturaleza de Barbelo
+#### 2.5.1. Fuente de la vida y el conocimiento, andrógina, tres nombres y tres poderes.
+
+## 3. TEXTO 2: SOBRE EL ORIGEN DEL MUNDO (NHC XIII,2)
+### 3.1. Naturaleza del texto: muy breve, solo diez líneas, fragmento del principio.
+### 3.2. Contenido: creación del mundo material a partir de un error divino.
+
+## 4. EL VIAJE Y LA MATERIALIDAD DEL CÓDICE
+### 4.1. Un hallazgo dentro de otro: encontrado dentro de la cubierta del Códice VI.
+### 4.2. Medidas y material: pequeño (10.5 x 10.3 cm), escrito en copto sahídico.
+### 4.3. Datación: manuscrito del siglo IV, texto original del siglo II.
+### 4.4. El copista: el mismo que el Códice II, caligrafía buena pero con errores.
+### 4.5. La "firma" del copista: nota en griego que dice "El copista es Tapshoute".
+### 4.6. Ubicación actual: Museo Copto de El Cairo.
+
+## 5. LA "PRÁCTICA" Y EL MÉTODO
+### 5.1. La práctica como viaje interior: el conocimiento como vehículo de transformación.
+### 5.2. El método: interiorizar el viaje de Protennoia, ascender a través de los reinos celestiales.
+### 5.3. Símbolos de iniciación: invita a "entrar en la luz perfecta", promete gloria y bautismo.
+### 5.4. Contexto monástico: usados para edificación espiritual y como amuletos.
+
+## 6. SÍNTESIS DE SU RELEVANCIA
+### 6.1. Teología de la "Sabiduría Femenina": destaca la figura de Barbelo.
+### 6.2. Un texto único: única copia conocida de la Protennoia Trimorfa.
+### 6.3. Un debate abierto: posible influencia en el Prólogo de Juan.
+
+## 7. METÁFORA DE LA JOYA OCULTADA
+### 7.1. El Códice XIII, con su tamaño diminuto y su contenido inmenso, es un ejemplo perfecto de cómo las verdades más profundas de los textos de Nag Hammadi a menudo se encuentran en los lugares más inesperados y frágiles.
+#### 7.1.1. Su naturaleza física (hojas escondidas dentro de otro libro) es una metáfora de su contenido: una verdad profunda y secreta, oculta a simple vista.
+
+**XIII**`;
+
+        // ==================== MOTOR DE PARSEO Y RENDER ====================
+        function parsear(texto){
             const lineas = texto.split(/\r?\n/);
             const nodos = [];
             let pila = [];
             let id = 1;
-            for (let linea of lineas) {
+            for(let linea of lineas){
                 linea = linea.trim();
-                if (!linea) continue;
-                let nivel = -1,
+                if(!linea) continue;
+                let nivel=-1, etiqueta=linea;
+                if(linea.startsWith("# ")){ nivel=0; etiqueta=linea.slice(2).trim(); }
+                else if(linea.startsWith("## ")){ nivel=1; etiqueta=linea.slice(3).trim(); }
+                else if(linea.startsWith("### ")){ nivel=2; etiqueta=linea.slice(4).trim(); }
+                else if(linea.startsWith("#### ")){ nivel=3; etiqueta=linea.slice(5).trim(); }
+                else if(linea.startsWith("##### ")){ nivel=4; etiqueta=linea.slice(6).trim(); }
+                else if(linea.startsWith("- ") || linea.startsWith("* ")){
+                    nivel = pila.length ? pila[pila.length-1].nivel+1 : 1;
+                    etiqueta = linea.slice(2).trim();
+                } else {
+                    nivel = pila.length ? pila[pila.length-1].nivel+1 : 1;
                     etiqueta = linea;
-                if (linea.startsWith("# ")) { nivel = 0;
-                    etiqueta = linea.slice(2).trim(); } else if (linea.startsWith("## ")) { nivel = 1;
-                    etiqueta = linea.slice(3).trim(); } else if (linea.startsWith("### ")) { nivel = 2;
-                    etiqueta = linea.slice(4).trim(); } else if (linea.startsWith("#### ")) { nivel = 3;
-                    etiqueta = linea.slice(5).trim(); } else if (linea.startsWith("##### ")) { nivel = 4;
-                    etiqueta = linea.slice(6).trim(); } else if (linea.startsWith("- ") || linea.startsWith("* ")) { nivel = pila.length ? pila[pila.length - 1].nivel + 1 : 1;
-                    etiqueta = linea.slice(2).trim(); } else { nivel = pila.length ? pila[pila.length - 1].nivel + 1 : 1;
-                    etiqueta = linea; }
-                while (pila.length && pila[pila.length - 1].nivel >= nivel) pila.pop();
-                const padreId = pila.length ? pila[pila.length - 1].id : null;
+                }
+                while(pila.length && pila[pila.length-1].nivel >= nivel) pila.pop();
+                const padreId = pila.length ? pila[pila.length-1].id : null;
                 const nuevoId = id++;
-                nodos.push({ id: nuevoId, etiqueta, nivel, padreId });
-                pila.push({ id: nuevoId, nivel });
+                nodos.push({ id:nuevoId, etiqueta, nivel, padreId });
+                pila.push({ id:nuevoId, nivel });
             }
             const hijosMap = new Map();
-            nodos.forEach(n => hijosMap.set(n.id, []));
-            nodos.forEach(n => { if (n.padreId) hijosMap.get(n.padreId).push(n.id); });
-            const raices = nodos.filter(n => n.padreId === null);
+            nodos.forEach(n=>hijosMap.set(n.id, []));
+            nodos.forEach(n=>{ if(n.padreId) hijosMap.get(n.padreId).push(n.id); });
+            const raices = nodos.filter(n=>n.padreId===null);
             return { nodos, hijosMap, raices };
         }
 
-        function renderizar(raices, nodosMap, hijosMap) {
+        function renderizar(raices, nodosMap, hijosMap){
             const contenedor = document.getElementById('mapa');
-            if (!raices.length) { contenedor.innerHTML = '<div style="padding:20px;color:#b8860b;">No se encontró jerarquía</div>'; return; }
+            if(!raices.length){ contenedor.innerHTML='<div style="padding:20px;color:#b8860b;">No se encontró jerarquía</div>'; return; }
             const build = (idNodo) => {
                 const nodo = nodosMap.get(idNodo);
-                if (!nodo) return null;
+                if(!nodo) return null;
                 const hijos = hijosMap.get(idNodo) || [];
                 const card = document.createElement('div');
-                card.className = 'card level-' + Math.min(nodo.nivel, 7);
+                card.className = 'card level-'+Math.min(nodo.nivel, 7);
                 const tituloDiv = document.createElement('div');
                 tituloDiv.className = 'title';
                 const span = document.createElement('span');
                 span.textContent = nodo.etiqueta;
                 tituloDiv.appendChild(span);
-                let icono = null;
-                if (hijos.length) {
+                let icono=null;
+                if(hijos.length){
                     icono = document.createElement('span');
                     icono.className = 'icon';
                     icono.textContent = '▶';
                     tituloDiv.appendChild(icono);
                 }
                 card.appendChild(tituloDiv);
-                let childDiv = null;
-                if (hijos.length) {
+                let childDiv=null;
+                if(hijos.length){
                     childDiv = document.createElement('div');
                     childDiv.className = 'children collapsed';
-                    for (let h of hijos) {
+                    for(let h of hijos){
                         const sub = build(h);
-                        if (sub) childDiv.appendChild(sub);
+                        if(sub) childDiv.appendChild(sub);
                     }
                     card.appendChild(childDiv);
-                    card.addEventListener('click', (e) => {
+                    card.addEventListener('click', (e)=>{
                         e.stopPropagation();
-                        if (childDiv.classList.contains('collapsed')) {
+                        if(childDiv.classList.contains('collapsed')){
                             childDiv.classList.remove('collapsed');
-                            if (icono) icono.textContent = '▼';
+                            if(icono) icono.textContent='▼';
                         } else {
                             childDiv.classList.add('collapsed');
-                            if (icono) icono.textContent = '▶';
+                            if(icono) icono.textContent='▶';
                         }
                     });
                 }
                 return card;
             };
             const rootDiv = document.createElement('div');
-            for (let r of raices) {
+            for(let r of raices){
                 const rc = build(r.id);
-                if (rc) rootDiv.appendChild(rc);
+                if(rc) rootDiv.appendChild(rc);
             }
             contenedor.innerHTML = '';
             contenedor.appendChild(rootDiv);
         }
 
-        // ============================================================
-        // INICIALIZACIÓN DEL MAPA MENTAL
-        // ============================================================
         const { nodos, hijosMap, raices } = parsear(textoOriginal);
         const nodosMap = new Map();
-        nodos.forEach(n => nodosMap.set(n.id, n));
+        nodos.forEach(n=>nodosMap.set(n.id, n));
         renderizar(raices, nodosMap, hijosMap);
 
-        document.getElementById('expandirTodo').addEventListener('click', () => {
-            document.querySelectorAll('.children').forEach(c => c.classList.remove('collapsed'));
-            document.querySelectorAll('.icon').forEach(i => i.textContent = '▼');
+        document.getElementById('expandirTodo').addEventListener('click', ()=>{
+            document.querySelectorAll('.children').forEach(c=>c.classList.remove('collapsed'));
+            document.querySelectorAll('.icon').forEach(i=>i.textContent='▼');
         });
-        document.getElementById('colapsarTodo').addEventListener('click', () => {
-            document.querySelectorAll('.children').forEach(c => c.classList.add('collapsed'));
-            document.querySelectorAll('.icon').forEach(i => i.textContent = '▶');
+        document.getElementById('colapsarTodo').addEventListener('click', ()=>{
+            document.querySelectorAll('.children').forEach(c=>c.classList.add('collapsed'));
+            document.querySelectorAll('.icon').forEach(i=>i.textContent='▶');
         });
 
-        // Aseguramos que la portada se vea al cargar
+        // Asegurar que la portada sea visible al inicio
         document.getElementById('portada').style.display = 'block';
         document.getElementById('contenido-codice').style.display = 'none';
     </script>
